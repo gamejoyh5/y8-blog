@@ -1,0 +1,47 @@
+name: Đăng lên Yandex Cloud
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Dựng trang web
+        run: |
+          pip install markdown==3.7
+          python build.py
+
+      - name: Tải lên Object Storage
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.YC_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.YC_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: ru-central1
+          # AWS CLI mới gửi thêm checksum mà kho tương thích S3 có thể từ chối.
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          BUCKET: ${{ vars.YC_BUCKET }}
+        run: |
+          if [ -z "$AWS_ACCESS_KEY_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ] || [ -z "$BUCKET" ]; then
+            echo "::error::Thiếu YC_ACCESS_KEY_ID, YC_SECRET_ACCESS_KEY (Secrets) hoặc YC_BUCKET (Variables)."
+            exit 1
+          fi
+          # Chỉ thêm và ghi đè, không xóa file có sẵn trong bucket.
+          aws s3 cp dist/ "s3://$BUCKET/" --recursive --endpoint-url https://storage.yandexcloud.net
+          echo "Trang web: https://website.yandexcloud.net/$BUCKET/index.html" >> "$GITHUB_STEP_SUMMARY"

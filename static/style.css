@@ -1,0 +1,29 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #16181c);
+  --text: light-dark(#1d2126, #e6e8eb);
+  --muted: light-dark(#5d6670, #9aa3ad);
+  --line: light-dark(#dfe3e7, #30353b);
+  --link: light-dark(#0b5cad, #7db7f2);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 44rem;
+  padding: 0 1.25rem 4rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.7 system-ui, sans-serif;
+}
+header { padding: 1.5rem 0; border-bottom: 1px solid var(--line); font-weight: 700; }
+header a { color: inherit; text-decoration: none; }
+h1, h2, h3 { line-height: 1.3; }
+a { color: var(--link); }
+time { color: var(--muted); font-size: .9rem; }
+img { max-width: 100%; height: auto; }
+pre { overflow-x: auto; padding: 1rem; border: 1px solid var(--line); }
+table { display: block; overflow-x: auto; border-collapse: collapse; }
+th, td { padding: .4rem .75rem; border: 1px solid var(--line); }
+.posts { list-style: none; padding: 0; }
+.posts li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.posts a { display: block; font-size: 1.2rem; font-weight: 600; }
