@@ -174,7 +174,8 @@ id:['🇮🇩 Indonesia','2 player,catur=board,gta,papas,roblox,chess=board,fish
 let tc;
 const multi={local:'2 player multiplayer',online:'multiplayer'};
 const hay=g=>nz([nm(g),cn(g.c),g.c,L.en[20][K.indexOf(g.c)],multi[g.m]||'',...(g.g||[]).flatMap(k=>G[k]?G[k].slice(0,2):[k])].join(' '));
-const usedTags=()=>Object.keys(G).filter(k=>D.some(g=>(g.g||[]).includes(k)));
+// Thẻ chỉ hiện khi có game thật trong GAMES
+const usedTags=()=>Object.keys(G).filter(k=>GAMES.some(g=>(g.g||[]).includes(k)));
 const tagLink=k=>`<a href="#/t/${k}"><i aria-hidden="true">${G[k][3]}</i>${gn(k)}</a>`;
 const topSearch=()=>`<section class="tags ts"><h2>${N[lg][0]}</h2><select id="tc" aria-label="${N[lg][4]}">${Object.keys(TOP).map(k=>`<option value="${k}"${k===tc?' selected':''}>${TOP[k][0]}</option>`).join('')}</select>${TOP[tc][1].split(',').map(x=>{const [a,b]=x.split('=');return `<button data-q="${esc(b||a)}">${ic('search')}${esc(a)}</button>`}).join('')}</section>`;
 function more(){const m=M[lg],has=k=>pick(k).length>0,o=pick('orig'),tg=usedTags(),mp=['local','online'].filter(has),bn=['new','hot'].filter(has);
