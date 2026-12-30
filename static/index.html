@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Duo7 Games</title>
+<title>Y8</title>
 <style>
 :root{--bg:#eef5f1;--card:#fff;--ink:#10312b;--mute:#4d6b64;--head:#0d3b34;--line:#cfe0d9;--a:#ff6f4e;--b:#ffd166;--focus:#0b6bcb}
 [data-theme=dark]{--bg:#0b1f1b;--card:#143029;--ink:#eaf6f1;--mute:#a3c2b8;--head:#071714;--line:#24493f;--focus:#8ec5ff}
@@ -17,8 +17,8 @@ header{background:var(--head);color:#fff;position:sticky;top:0;z-index:5}
 .top{max-width:1400px;margin:auto;padding:10px 20px;display:flex;gap:14px;align-items:center}
 .ib{width:44px;height:44px;flex:none;border:0;border-radius:10px;background:#ffffff1c;color:#fff;cursor:pointer;display:grid;place-items:center}
 .ib svg{width:22px;height:22px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;white-space:nowrap}
-.logo svg{width:44px;height:34px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:28px;white-space:nowrap}
+
 .search{flex:1;max-width:560px;margin:0 auto}
 .search input{width:100%;height:44px;border:0;border-radius:10px;padding:0 16px;background:#fff;color:#10312b}
 .search input::placeholder{color:#56736b;opacity:1}
@@ -57,18 +57,18 @@ footer{background:var(--head);color:#d5e8e1}footer div{max-width:1400px;margin:a
 footer p{margin:0;max-width:70ch}
 @media(max-width:1000px){.feat{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:700px){
-.top{flex-wrap:wrap;padding:10px 14px;gap:10px}.search{order:8;flex:1 1 calc(100% - 60px);max-width:none;min-width:0;width:calc(100% - 60px)}#theme{order:9}.top{display:grid;grid-template-columns:44px minmax(0,1fr) auto}.lang{order:3}.search{grid-column:1/3;width:100%;margin:0}#theme{justify-self:end}.logo{flex:1;font-size:19px;gap:8px}.logo svg{width:36px}
+.top{flex-wrap:wrap;padding:10px 14px;gap:10px}.search{order:8;flex:1 1 calc(100% - 60px);max-width:none;min-width:0;width:calc(100% - 60px)}#theme{order:9}.top{display:grid;grid-template-columns:44px minmax(0,1fr) auto}.lang{order:3}.search{grid-column:1/3;width:100%;margin:0}#theme{justify-self:end}.logo{flex:1}
 .lang{width:104px;padding:0 6px;font-size:14px}.logo{min-width:0}main{padding:18px 14px 40px}h1,h2{font-size:21px}
 .feat{grid-template-columns:repeat(2,1fr);gap:10px}.row{grid-template-columns:1fr}.next{display:none}
 .cat{min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:10px 14px}.cat svg{width:32px;height:32px}
 .rail .g{flex-basis:148px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.play{aspect-ratio:4/3}}
-@media(max-width:350px){.logo svg{display:none}}
+
 </style>
 </head>
 <body>
 <header><div class="top">
 <button class="ib" id="menu"></button>
-<a class="logo" href="#/"><svg viewBox="0 0 44 34" aria-hidden="true"><circle cx="15" cy="17" r="14" fill="#ff6f4e"/><circle cx="29" cy="17" r="14" fill="#ffd166"/><path d="M22 4.9a14 14 0 0 1 0 24.2a14 14 0 0 1 0-24.2z" fill="#fff"/></svg><span id="brand"></span></a>
+<a class="logo" href="#/"><span id="brand"></span></a>
 <form class="search" role="search"><label class="sr" for="q" id="ql"></label><input id="q" type="search" autocomplete="off"></form>
 <button class="ib" id="theme"></button>
 <label class="sr" for="lang">Language</label><select class="lang" id="lang"></select>
@@ -78,7 +78,7 @@ footer p{margin:0;max-width:70ch}
 <footer><div><p id="foot"></p></div></footer>
 <script>
 /* ===== CHỖ ANH SỬA ===== */
-const SITE='Duo7 Games';          // tên web (tên mẫu, đổi ở đây)
+const SITE='Y8';          // tên web (tên mẫu, đổi ở đây)
 const GAMES=[];                   // thêm game: {t:'Tên game', c:'action', img:'anh.webp', url:'https://...', n:true, d:'Mô tả'}
 /* ======================= */
 const I={menu:'M3 6h18M3 12h18M3 18h18',x:'M5 5l14 14M19 5L5 19',sun:'M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10zM12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M20 4l-2 2M6 18l-2 2',go:'M9 5l7 7-7 7',

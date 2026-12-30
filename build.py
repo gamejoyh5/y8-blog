@@ -8,7 +8,7 @@ from pathlib import Path
 
 import markdown
 
-SITE_NAME = "Duo7 Games"
+SITE_NAME = "Y8"
 SITE_DESCRIPTION = "Bài viết mới nhất"
 
 ROOT = Path(__file__).resolve().parent
