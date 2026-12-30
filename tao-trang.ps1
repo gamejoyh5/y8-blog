@@ -28,7 +28,7 @@ $dl = Get-Match $src "\nconst DL='(\w+)'" 'DL'
 $langs = @([regex]::Matches((Get-Match $src "\nconst X=\{([\s\S]*?)\};" 'X'), '\n(\w+):\[') | ForEach-Object { $_.Groups[1].Value })
 if ($langs -notcontains $dl) { throw "Ngôn ngữ mặc định '$dl' không có trong X" }
 $catKeys = @((Get-Table 'C').Keys)
-$vc = Get-Table 'VC'; $dc = Get-Table 'DC'
+$vc = Get-Table 'VC'
 $logo = Get-Match $src "\nconst LOGO='([^']+)'" 'LOGO'
 $tagEn = @{}; $tagVi = @{}
 foreach ($g in [regex]::Matches((Get-Match $src "\nconst G=\{([^\n]*)\};" 'G'), "'?(\w+)'?:\['([^']*)','([^']*)','\w+'")) { $tagEn[$g.Groups[1].Value] = $g.Groups[2].Value; $tagVi[$g.Groups[1].Value] = $g.Groups[3].Value }
@@ -163,7 +163,13 @@ foreach ($lang in $langs) {
   $short = Get-Strings (Get-Match $lrow ',\[([^\]]*)\]' "tên danh mục $lang")
   if ($x.Count -ne 8 -or $m.Count -ne 8 -or $s.Count -ne 5 -or $short.Count -ne $catKeys.Count) { throw "Bản dịch '$lang' thiếu mục trong X, M, S hoặc L" }
   $vi = $lang -eq 'vi'
-  $tagNames = if ($vi) { $tagVi } else { $tagEn }
+  $dc = Get-Strings (Get-Row 'DC' $lang); if ($dc.Count -ne $catKeys.Count + 1) { throw "DC.$lang phải có $($catKeys.Count + 1) mục" }
+  $tagNames = if ($vi) { $tagVi } elseif ($lang -eq 'en') { $tagEn } else {
+    $o = @{}
+    foreach ($q in [regex]::Matches((Get-Match $src "\nconst TN=\{[\s\S]*?\n${lang}:\{([^\n]*)\}" "TN.$lang"), "'(\w+)':'((?:[^'\\]|\\.)*)'")) { $o[$q.Groups[1].Value] = $q.Groups[2].Value -replace '\\(.)', '$1' }
+    $o
+  }
+  foreach ($k in $used) { if (-not $tagNames[$k]) { throw "Thẻ '$k' chưa có tên trong ngôn ngữ $lang" } }
   $cn = @{}; $ct = @{}
   for ($i = 0; $i -lt $catKeys.Count; $i++) { $c = $catKeys[$i]; $cn[$c] = $short[$i]; $ct[$c] = if ($vi) { $vc[$c] } else { Format-Text $x[3] $short[$i] } }
   $homeParts = [regex]::Split((Convert-Links $template), $marks)
@@ -177,7 +183,7 @@ foreach ($lang in $langs) {
   $catLinks = '<ul>' + (@(foreach ($c in $cats) { "<li><a href=`"${pre}categories/$c.html`">$(Get-Html $ct[$c])</a></li>" }) -join '') + '</ul>'
   Write-Page 'index.html' '' $x[0] $x[1] '' "<h1>$(Get-Html $x[0])</h1><p>$(Get-Html $x[1])</p>$catLinks$(Get-GameLinks $byList.hot)"
   foreach ($c in $cats) {
-    $desc = if ($vi) { "$($ct[$c]) miễn phí trên Y8. $($dc[$c])" } else { Format-Text $x[4] $cn[$c] }
+    $desc = $dc[$catKeys.Count].Replace('{t}', $ct[$c]) + ' ' + $dc[[array]::IndexOf($catKeys, $c)]
     Write-List "categories/$c.html" "c/$c" $ct[$c] $desc $byCat[$c]
   }
   foreach ($g in $games) {
