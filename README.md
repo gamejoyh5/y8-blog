@@ -24,15 +24,15 @@ Không ghi khóa vào bất kỳ file nào trong repo.
 
 ## Thêm game
 
-Mở `static/index.html`, tìm `const GAMES=[]` và thêm từng game:
+Danh sách game nằm trong `static/games.js`. Chạy `lay-game.ps1` (chuột phải > Run with PowerShell) để lấy lại từ [chương trình nhúng của Y8](https://www.y8.com/games_for_your_website). Lệnh này ghi đè `games.js`, kể cả game bạn tự thêm. Mỗi game có dạng:
 
 ```js
-const GAMES=[
-  {t:"Tên game", c:"action", img:"images/anh.webp", url:"https://...", n:true, hot:true, o:false, m:"online", g:["car"], d:"Mô tả"},
+var GAMES=[
+  {t:"Tên game", c:"action", img:"images/anh.webp", url:"https://...", w:960, h:540, n:true, hot:true, o:false, m:"online", g:["car"], d:"Mô tả"},
 ];
 ```
 
-`c` là một trong: `shooting`, `racing`, `arcade`, `rpg`, `girls`, `sports`, `puzzle`, `action`, `fun`, `skill`, `strategy`, `sim`, `kids`, `xmas`. `n:true` hiện nhãn Mới và đưa vào Game mới, `hot:true` đưa vào Game phổ biến, `o:true` đưa vào Original Games, `m` là `local` hoặc `online` cho game nhiều người chơi, `g` là các thẻ (danh sách trong `const G`). Mục nào chưa có game thì tự ẩn. Ảnh đặt trong `static/images`. Khi danh sách trống, trang hiện các ô mẫu.
+`url` là link nhúng, `w` và `h` là kích thước gốc của game. `c` là một trong: `shooting`, `racing`, `arcade`, `rpg`, `girls`, `sports`, `puzzle`, `action`, `fun`, `skill`, `strategy`, `sim`, `kids`, `xmas`. `n:true` hiện nhãn Mới và đưa vào Game mới, `hot:true` đưa vào Game phổ biến, `o:true` đưa vào Original Games, `m` là `local` hoặc `online` cho game nhiều người chơi, `g` là các thẻ (danh sách trong `const G`). Mục nào chưa có game thì tự ẩn. Ảnh đặt trong `static/images`. Khi danh sách trống, trang hiện các ô mẫu.
 
 ## Đăng bài mới
 
