@@ -1,0 +1,287 @@
+slope|Guía una bola por una pendiente de neón cada vez más rápida. Esquiva los bloques y mira hasta dónde llegas rodando.
+bartender_the_right_mix|Vierte, agita y sirve cócteles con Miguel, el barman, y descubre qué opina de tu receta.
+football_legends_2016|Fútbol rápido uno contra uno con jugadores cabezones. Corre, chuta y guarda el supertiro para el momento justo.
+moto_x3m_2|Recorre en moto 25 niveles de rampas, trampas y volteretas. Aterriza limpio y gánale al reloj.
+noughts_and_crosses|Tres en raya sobre una pizarra. Juega a solas o pásale el ratón a un amigo y completa la línea.
+freefall_tournament|Batallas por equipos entre marines espaciales con jetpacks, martillos y armas. Lucha en tierra o en pleno vuelo.
+skytrip|Haz rodar una bola por un camino en el cielo. Ojo con los huecos y los bordes: un resbalón y se acabó.
+hide_online|Unos se disfrazan de objetos y otros salen a cazarlos. Elige bando y sé más listo que el equipo rival.
+moto_x3m_3|Más pistas de moto con loopings, trampas y grandes saltos. Calcula bien las volteretas para acabar antes.
+military_wars_3d_multiplayer|Un shooter online en un mundo 3D de bloques. No te quedes quieto, apunta rápido y sobrevive a tus rivales.
+master_chess|Ajedrez clásico con un estilo limpio. Ponte a prueba contra la máquina o reta a un amigo en la misma pantalla.
+football_legends_2019|Fútbol uno contra uno con jugadores actualizados. Gana partidos con supertiros y llévate el torneo.
+crime_city_3d|Planta cara a la mafia en una ciudad abierta con más de 50 misiones. Conduce autos, tanques y hasta helicópteros.
+drunken_archers_duel|Dos arqueros tambaleantes y un arco para cada uno. Espera el vaivén justo, suelta la flecha y acierta primero.
+death_run_3d|Vuela a toda velocidad por un túnel 3D de obstáculos en movimiento. Necesitas buena vista y pulso firme.
+sniper_clash_3d|Captura la bandera enemiga y llévala a tu base. Usa el rifle de francotirador y domina el mapa desde buenas posiciones.
+rolling_sky_trip|Lleva la bola por una pista 3D flotante. No toques nada, recoge las gemas y mantén el ritmo.
+four_colors|Combina cartas por color o número y quédate sin ninguna en la mano antes que los demás.
+knife_hit_|Lanza cuchillos a un blanco giratorio sin tocar los que ya están clavados. Todo depende del momento.
+impossible_bike_stunt_3d|Supera trampas en moto por pistas muy estrechas. Completa niveles, gana dinero y compra motos mejores.
+russian_extreme_offroad|Conduce un potente 4x4 por la agreste campiña rusa. Explora a tu aire o acepta retos con puntos de control.
+grandpa_run_3d|El abuelo se ha escapado y las calles están llenas. Corre, salta y deslízate para superar todo lo que aparezca.
+pixel_road_taxi_depot|Recoge pasajeros y acelera entre el tráfico denso de doble sentido. Junta monedas y mejora tu taxi.
+bartender_the_wedding|Miguelita atiende la barra en la boda de su prima. Mezcla bien las bebidas y que no pare la fiesta.
+parkour_go_2_urban|Corre en primera persona por las coloridas azoteas de la ciudad. Esprinta, salta y busca la ruta más rápida.
+fun_ear_doctor|Un pequeño paciente tiene bichos y bultos raros en el oído. Enjuaga, limpia y cura hasta que todo esté bien.
+bartender_the_celeb_mix|Miguel trabaja ahora en un hotel de cinco estrellas. Prepara tragos a la altura de unos huéspedes muy exigentes.
+death_squad_the_last_mission|Tu helicóptero ha caído cerca de una base enemiga. Ábrete paso a tiros en este shooter en primera persona.
+knee_surgery_simulator|A Sarah le duele la rodilla y los medicamentos ya no ayudan. Sigue cada paso para reemplazar la articulación.
+moto_trials_junkyard_2|Mantén la moto en equilibrio sobre los obstáculos del desguace en 10 niveles difíciles. Si corres mucho, vuelcas.
+murder_to_kill_or_not_to_kill|Quieres el trono, pero no eres el único. Ataca en silencio y luego vigila tu propia espalda.
+silent_sniper|Tienes cinco minutos y un rifle de francotirador. Abate a distancia a todos los zombis que puedas.
+penalty_kicks|Colócate en el punto de penalti y supera al portero. Elige el lado, dispara y marca más goles que el rival.
+crime_city_3d_2|Una ciudad abierta aún más grande, con más de 150 misiones. Toma el vehículo que quieras y ve a por la mafia.
+stunt_racers_extreme|Lanza autos alocados por las rampas, encadena volteretas y gasta los premios en mejoras.
+funny_throat_doctor|Una niña tiene dolor de garganta y una espina de pescado clavada. Limpia, cura y saca lo que sobra.
+bike_riders|Compite en moto por una carretera con tráfico normal. Cuélate entre los autos y llega primero a la meta.
+goal_keeper_challenge|Ponte los guantes y detén todos los tiros. Colócate a tiempo: las paradas perfectas dan más puntos.
+call_of_zombies|Los zombis llegan en oleadas sin descanso. Compra armas, recarga a tiempo y resiste todo lo que puedas.
+mayhem_racing|Compite en pistas repletas de peligros. Cada curva mal tomada cuesta tiempo, así que conduce con precisión.
+battle_robot_wolf_age|Arma un lobo robot pieza a pieza y mándalo a combatir contra otras máquinas.
+christmas_dentist|Los ayudantes de Papá Noel necesitan dientes sanos antes de la gran noche. Limpia, repara y pule sus sonrisas.
+slope_multiplayer|El juego de la bola que rueda, ahora contra otros jugadores. Aguanta en la pendiente más que nadie.
+sniper_assault_squad|Estudia el perfil del objetivo, encuéntralo entre la multitud y resuélvelo con un solo disparo limpio.
+head_hunter_reborn|Ajusta la mira y elimina uno a uno a los criminales más buscados. Aquí la paciencia vale más que la prisa.
+rescue_six|Unos terroristas retienen rehenes en una casa. Despeja las habitaciones, cuida la munición y saca a todos.
+grand_race|Carreras de Fórmula en 3D. Gana en el modo carrera, consigue dinero y mejora tu auto para la próxima parrilla.
+maze|Encuentra la salida antes de que se agote el tiempo. Cuanto antes escapes, más puntos ganas.
+truck_driver_crazy_road_2|Transporta cargas pesadas fuera del asfalto o practica el estacionamiento. Dos modos y tres estaciones te esperan.
+stickman_boost_2|Un stickman corre, rueda y hace dobles saltos en 10 fases peligrosas. Que no pare de moverse.
+masked_shooters_multiplayer_edition|Crea una sala, elige un mapa y juega por equipos o todos contra todos en este shooter en primera persona.
+stickman_boost|Recorre un circuito plagado de trampas. Recoge las monedas y termina rápido para ganar medallas de oro.
+color_spin|Gira el círculo para que coincidan los colores. Empieza lento, pero luego tus reflejos tendrán que seguir el ritmo.
+ultimate_tictactoe|Tres en raya en tableros de 3x3, 5x5 y 7x7. Con más casillas necesitas un plan de verdad.
+car_rush|Acelera entre un tráfico que se complica a cada segundo. Un error y se acaba la carrera.
+russian_uaz_offroad_driving_3d|Conduce 4x4 y camiones rusos fuera del asfalto. Elige el clima y la hora del día y entrega tu carga.
+truck_driver_crazy_road|Sube colinas rocosas con el camión cargado sin perder el equilibrio. Despacio y con cuidado se gana.
+swimming_pro|Representa a tu país en 100, 200 y 400 metros. Mantén el ritmo de brazada y haz virajes limpios.
+snake_and_blocks|Recoge bolas para alargar tu serpiente y rompe los bloques numerados. Busca el camino que menos te cueste.
+my_dreamy_car_makeover|Tu primer auto está cubierto de barro. Lávalo, repáralo y decóralo hasta que brille.
+slot_car_racing|Carreras de autos de juguete en una pista de slot. Controla el acelerador y evita choques en los cruces.
+dd_happy_glass|Dibuja, quita bloques o guía el agua para llenar el vaso. Derrama lo menos posible.
+leader_strike|Un shooter de dibujos animados donde los líderes mundiales arreglan sus asuntos en la arena. Elige uno y entra.
+air_fighter|Pilota un avión de combate, esquiva los disparos y derriba todas las aeronaves enemigas que puedas.
+downhill_rush|Pedalea a fondo montaña abajo, aparta a tus rivales y acaba entre los tres primeros para avanzar.
+sniper_mission|Hay poco tiempo y cada bala cuenta. Busca una buena posición y elimina tus objetivos.
+carol_s_haircut_salon|Carol ha quedado con sus amigos y quiere un cambio de look. Córtale el pelo, péinala y elige su ropa.
+archery|Arrastra para fijar el ángulo, suelta y dale al otro arquero antes de que te dé a ti. Apunta alto para hacer más daño.
+war_of_metal|Batallas de tanques para hasta tres jugadores. Superen juntos 21 fases o enfréntense a muerte.
+mommy_twin_birth|¡Vienen gemelos en camino! Mantén la calma, lleva a mamá al hospital y ayuda a recibir a los dos bebés.
+connect_4|Deja caer fichas de colores en el tablero y alinea cuatro antes que tu rival. Piensa siempre una jugada por delante.
+aurelias_foot_injuring|Aurelia se lastimó el pie justo antes de Navidad. Limpia la herida, cúrala y ayúdala a caminar de nuevo.
+bike_rider_2_armageddon|Gana carreras de moto por velocidad o por la fuerza. Derriba rivales con armas y desbloquea nuevas máquinas.
+bartender_perfect_mix|Elige botellas del estante y sirve la cantidad justa. El trago perfecto es cuestión de equilibrio.
+sea_monsters_food_duel|Unos monstruos marinos hambrientos se retan a comer. Juega con un amigo y mira quién traga más rápido.
+xracer|Pilota una nave a máxima velocidad por un paisaje cambiante. Junta créditos y gástalos en la tienda.
+snake_and_ladders|Tira los dados y avanza por el tablero. Las escaleras te suben y las serpientes te arrastran hacia abajo.
+highway_squad|Únete a una unidad de élite de la carretera. Conduce, dispara y suelta minas en cada misión y luego mejora tu auto.
+8_ball_pool|Apunta con el taco, ajusta la fuerza y mete todas tus bolas. Deja la 8 negra para el final y gana.
+rogue_within|Te metieron a la fuerza en una banda brutal y quieres salir. Lucha y muévete con sigilo hasta ser libre.
+children_laundry|Separa la ropa blanca de la de color, pon la lavadora y tiende todo para que se seque.
+cliff_diving|Salta desde un acantilado altísimo, gira en el aire y entra al agua lo más limpio posible.
+princess_hairdo|Lava, acondiciona y corta el pelo de la princesa y luego crea un peinado digno de palacio.
+princess_pup_rescue|La princesa encontró un cachorro en una caja. Cúrale la piel, quítale las pulgas con un baño y vístelo.
+gods_of_arena|Dirige a tus gladiadores en la arena. Elige su equipo, usa sus habilidades a tiempo y conquista al público.
+man_haircut|Su barba está fuera de control. Recórtala, arréglale el pelo y elige un conjunto elegante en la barbería.
+newborn_baby|Cuida de un recién nacido. Compra lo necesario y luego dale de comer, báñalo y vístelo.
+battle_robot_samurai_age|Monta un robot samurái, entrénalo y llévalo a un duelo contra otra máquina.
+cute_lips_plastic_surgery|Llega una paciente con el labio infectado. Cúraselo primero y después completa la operación paso a paso.
+blonde_sofia_tartar_removal|Sofía tiene una cita esta noche, pero sus dientes necesitan ayuda. Quítale el sarro y devuélvele la sonrisa.
+birthday_cake_for_mom|Sorprende a mamá con un pastel casero. Cinco pasos divertidos te llevan de la mezcla a la decoración.
+water_scooter_mania|Compite en moto acuática sobre las olas y toma las curvas bien cerradas para llevarte el oro.
+pizza_party|Sirve pizza y bebidas antes de que los clientes pierdan la paciencia. A más rapidez, mejores propinas.
+boy_and_girl_fashion_couple|Viste a una pareja para una fiesta. Combina ropa y peinados hasta que sus looks vayan a juego.
+churros_ice_cream|Fríe churros recién hechos paso a paso y corónalos con tu helado favorito.
+parkour_go|Trepa, esprinta y salta de una plataforma a otra hasta llegar al punto rojo.
+foosball|Futbolín contra un amigo o la máquina. El primero en marcar cinco goles gana el partido.
+battle_robot_t-rex_age|Construye un T-Rex robot parte por parte, llévalo a la arena y mira cómo pelea.
+andrea_smile_award|Andrea está en un concurso de sonrisas, pero sus dientes no están listos. Arréglalos y elige su vestido.
+stray_puppy_care|Has encontrado un cachorro solitario. Báñalo, dale de comer y enséñale lo que es un buen hogar.
+rina_ent_ache_problems|A Rina le duelen los oídos, la nariz y la garganta. Encuentra la infección y trata cada zona con cuidado.
+diseviled_3_stolen_kingdom|Los demonios se llevaron a la princesa, la corona y el castillo. Recupéralo todo con espada y magia.
+box_tower|Suelta cada caja justo encima de la anterior. Si te pasas del borde, la torre se estrecha.
+carnival_mania_collection|Toda una feria en un solo juego: minigolf, aros, tiro al pato y más. Gana boletos en cada puesto.
+drunken_boxers|Dos boxeadores tambaleantes y una pelea muy tonta. Acércate, toca dos veces para golpear y tumba a tu amigo.
+soccer_champ|Elige un país y juega partidos sueltos, de dos jugadores o un torneo. Compra nuevas formaciones a medida que ganas.
+the_best_fashion_designer|Copia las tendencias o inventa las tuyas. Escoge telas y formas y diseña el conjunto.
+family_dressup|Elige ropa para una madre y su hija. Vístelas a juego o dale a cada una su propio estilo.
+woblox|Desliza los bloques de madera para despejar el paso y lleva el verde a la salida. Pura lógica, sin prisas.
+noughts_and_crosses_halloween|Tres en raya con un simpático aire de Halloween. Piensa por adelantado y bloquea la línea de tu rival.
+wheel_of_fortune|Haz girar la ruleta y mira dónde se detiene. Sin preguntas que responder, solo suerte y dinero de mentira.
+cute_camryn_nose_treatment|La nariz de Camryn necesita un médico. Elige la herramienta correcta en cada paso y ayúdala a respirar bien.
+shopping_with_pop|Ayuda a Pop a completar una lista de comida y ropa sin perder de vista el presupuesto.
+nexgen_tennis|Crea a tu tenista, elige raqueta y recorre el mundo. Golpea en el momento justo para ganar cada punto.
+noughts_and_crosses_christmas|Una partida navideña de tres en raya contra el Grinch o un amigo. Gana quien complete la línea.
+cyber_smilodon_assembling|Construye un tigre dientes de sable mecánico en tres etapas y luego comprueba de qué es capaz.
+downhill_ski|Guía a un esquiador por una ladera nevada. Evita los obstáculos: cada uno que dejas atrás suma puntos.
+iron_suit_assemble_and_flight|Ensambla un traje volador y despega. Recoge estrellas y potenciadores para llegar más lejos.
+snake_and_ladder|El antiguo juego de mesa indio para una o dos personas. Tira el dado, sube escaleras y evita las serpientes.
+error_54|Camina por un pasillo oscuro que se repite sin fin. Algo cambia en cada vuelta de este terror en primera persona.
+princess_scoliosis_surgery|La princesa sufre una dolorosa desviación de espalda. Encárgate de la cirugía y sigue cada paso.
+baseball_pro|Observa el lanzamiento, batea en el momento justo y manda la pelota fuera del estadio.
+cute_dentist_emergency|Un simpático juego de dentista para niños. Cura dientes doloridos y aprende por qué es importante cepillarse.
+knife_break|Clava todos los cuchillos en el blanco hasta que se rompa. Si le das a otro cuchillo, vuelves a empezar.
+rock_paper_scissors|Adivina qué va a elegir tu rival, gana rondas y escala en la clasificación.
+throne_defender|Reúne recursos, construye una base y asalta a tus enemigos. No dejes de mejorar, porque te devolverán el golpe.
+europe_flags|¿Cuántas de las 51 banderas de Europa conoces? Elige el país correcto y supera tu última puntuación.
+boxing_physics|Boxeo con físicas y púgiles de trapo, más difícil de lo que parece. Calcula tus golpes y sigue en pie.
+allegras_beauty_care|Allegra necesita ayuda con sus cuidados diarios. Lávale la cara, péinala y refresca su look.
+fat_shark|Come peces, crece y aléjate de las bombas. Si te haces demasiado grande, las algas te encogen.
+robotic_sports_tennis|Construye tu propio robot y llévalo a la cancha de tenis. Hay cuatro modos, incluido uno para dos jugadores.
+rise_up|Salta cada vez más alto mientras el juego acelera. No hay meta, solo tu mejor altura.
+cyber_champions_arena|Animales cibernéticos chocan en la arena. Ataca a tiempo y levanta el escudo cuando haga falta.
+soccer_kid_doctor|Karly se lastimó jugando al fútbol. Quítale las astillas, limpia las heridas y haz que vuelva a la cancha.
+tetris_cube|Bloques que caen en 3D. Gira cada pieza, completa una capa entera y no dejes que crezca la pila.
+banjo_panda|Coloca objetos de construcción por el nivel para abrirle un camino seguro a un panda que toca el banjo.
+fidget_spinner_revolution|Gira todo el tiempo que puedas, gana monedas y desbloquea todos los spinners de la tienda.
+cyber_bear_assembly|Ponle armadura y armas a un oso robot y entrénalo para su primera pelea.
+robotex|Arrastra las piezas del rompecabezas a su sitio y completa veinte robots distintos.
+hurdles|Elige a uno de los ocho corredores y calcula bien cada salto. Sube al podio para pasar a la próxima carrera.
+burger_time|Apila hamburguesas tal como las piden. Sirve rápido y los clientes contentos dejarán propina.
+miss_mechanic_s_brain_surgery|Un accidente en el taller manda a Miss Mechanic al hospital. La cirugía queda en tus manos.
+rooster_warrior|Un gallo valiente afronta las pruebas de los dioses. Ábrete paso por los niveles y vence a todos los jefes.
+hotdog_maker|Prepara la carne, calienta la parrilla y arma un hot dog como a ti te gusta.
+catch_the_ball_2|Traza líneas para llevar una pelota saltarina hasta el vaso. Recoge las estrellas por el camino.
+ludo_classic|Tira el dado y lleva todas tus fichas a casa antes que nadie. Juega con uno, dos o tres amigos.
+iphone_13_repair|Abre un teléfono roto, limpia el interior y cambia las piezas hasta que vuelva a funcionar.
+gods_of_arena_battles|Dirige gladiadores y mídete con otros jugadores en arenas online. Deciden el buen equipo y el momento justo.
+13_nights|Ponte al mando de tres guerreros y defiende el reino de criaturas malignas durante trece noches.
+billiards|Despeja la mesa lo más rápido que puedas. Prepara cada tiro para que el siguiente sea fácil.
+dd_slices|Encaja las porciones en los círculos y completa piezas enteras. Pensar rápido da más puntos.
+guitar_hero|Tres botones y una guitarra. Pulsa cada nota cuando llegue y que no se detenga la canción.
+math_nerd|Cuentas sencillas contra el reloj. Mira cuántas sumas seguidas eres capaz de resolver.
+air_hockey|Desliza el mazo, haz rebotar el disco en las paredes y marca antes de que tu rival se recupere.
+nox_timore|Recoge las notas en una habitación oscura. Cada una cambia el lugar, y algo te está observando.
+knife_ninja|Lanza cuchillos a los tomates y cumple la tarea de cada nivel. Nunca le des a tu propia hoja.
+pop_it|Explota todas las burbujas del tablero. Un juego tranquilo con más burbujas en cada nivel.
+paragon_world|Un mundo online de fantasía medieval. Acepta misiones en la ciudad de Edelon y lucha con espada o hechizos.
+talk_to_my_axe|Golpea a los monstruos o lánzales el hacha, junta oro y bébete una poción cuando las cosas se tuerzan.
+y8_drunken_wrestlers|Luchadores de trapo que apenas se tienen en pie. Desequilibra a tu rival, a solas o con un amigo.
+lab_accident_surgery|Un experimento explotó y Lily está herida. Quítale los cristales, trata las quemaduras y véndala.
+classic_bowling|Apunta, dale algo de efecto y derriba los diez bolos. ¿Cuántos strikes puedes encadenar?
+open_restaurant|Sienta a los clientes, toma pedidos y sirve la comida caliente. Cumple la meta del día para abrir mañana.
+way_of_hero|Has sobrevivido a un ataque tras las líneas enemigas. Toma un arma, agáchate y llega al avión.
+follow_the_line|Arrastra el círculo por el camino blanco sin tocar los lados. Cada vez es más rápido y estrecho.
+free_running|Parkour urbano sin moretones. Corre, sortea obstáculos y salta para acabar cada fase en el mejor tiempo.
+cyber_cat_assembly|Atrapa las piezas, construye un gato cíborg y somételo a unas cuantas pruebas.
+boom_burger|Minijuegos de fiesta para hasta cuatro jugadores. Pasa la bomba, pinta el suelo y gana a tus amigos.
+guess_the_emoji|Mira la imagen y adivina la palabra. Al principio es fácil, pero luego te sorprenderá.
+brust_limit|Lanza granadas a los zombis con buena puntería. Consigue todas las estrellas para abrir las siguientes fases.
+millionaire|Quince preguntas te separan del millón. Usa los comodines con cabeza.
+barbecue_chicken_sandwich|Asa el pollo, añade la salsa y prepara un sándwich riquísimo siguiendo cada paso.
+pet_rescue|Unas mascotas curiosas se han quedado atrapadas. Libéralas, límpialas y dales unos mimos.
+lung_surgery|A una joven paciente le cuesta respirar. Sigue los pasos de la cirugía y despeja sus pulmones.
+y8_rocket_simulator|Aprende a montar un cohete, lánzalo y pilótalo en misiones espaciales reales.
+idnet_browserquest|Un clásico RPG online en píxeles retro. Explora, combate monstruos y consigue mejor equipo junto a otros.
+ice_princess_christmas|La princesa de hielo quiere sentirse especial esta Navidad. Regálale un cambio de imagen y un look festivo.
+asia_flags|Un quiz de banderas de Asia. Elige el país correcto y descubre cuántas conoces de verdad.
+gummy_blocks|Coloca formas de gomita en la cuadrícula y completa líneas. No dejes huecos o te quedarás sin espacio.
+brutal_wanderer|Acepta misiones, gana mejor equipo y combate a los murlocks que amenazan estas tierras.
+grandma_recipe_ramen|Aiko cocina ramen con la receta de su abuela. Prepara con ella el caldo, los fideos y los acompañamientos.
+funny_nail_doctor|Una paciente tiene las uñas de manos y pies doloridas. Límpialas, cúralas y déjalas impecables.
+ragdoll_physics_3|Mira caer sin fin a un muñeco de trapo o arrástralo de nuevo hacia arriba. Una forma tonta de relajarse.
+airport_rush|Guía los aviones para aterrizar, embarcar y despegar. Solo hay una pista, así que nunca dos a la vez.
+master_moves|Lleva la bola de número en número sin cruzar tu propio rastro. Planea toda la ruta antes de empezar.
+funny_shopping_supermarket|Dirige un supermercado lleno de gente. Encuentra lo que necesita cada cliente y que la fila avance.
+the_lucid_void|Busca en lugares extraños pistas que llevan a un demonio. Un misterio lento e inquietante en primera persona.
+moto_trials_winter_2|Trial en moto sobre nieve y hielo. Controla el acelerador y mantén el equilibrio en cuestas resbaladizas.
+puppy_cupcake|Hornea cupcakes con cara de perrito. Mezcla, decora y pon las orejas al final.
+square_adventure|Lleva un cuadrado entre pinchos y huecos hasta el portal al final de cada nivel.
+six_helix|Gira la torre para que la bola caiga por los huecos. Si toca una zona roja, se acabó.
+mathematic|¿La respuesta es verdadera o falsa? Resuelve cada cuenta de cabeza antes de que se acabe el tiempo.
+cute_puppy_pregnant|La husky Lily da a luz hoy. Prepárala para la operación y trae al mundo a sus cachorros sanos y salvos.
+spider_solitaire|Ordena las cartas del Rey al As. Juega con uno, dos o cuatro palos, según te atrevas.
+canvas_friends|Dibuja lo que te pidan y deja que una red neuronal puntúe tu obra. Comparte tu arte con los demás.
+happy_dino_jungle|Hay un huevo de dinosaurio escondido en la selva. Fíjate bien, reúne objetos y resuelve cada acertijo.
+blocky|Encaja todos los bloques en la caja sin dejar huecos. Reglas simples y formas más difíciles en cada nivel.
+pixel_master|Crea pixel art, compártelo con otros y vota por las imágenes que más te gusten.
+paper_battle|Cierra trazos para ganar terreno en un mapa compartido. Corta el rastro de un rival para eliminarlo.
+snake_attack|Come fruta y crece, pero cuidado con las otras serpientes que salen a cazarte.
+shadowhawks_squadron|Vuela en misiones de campaña para salvar a la humanidad o mira cuánto duras en modo supervivencia.
+battleship_war|Esconde tu flota, adivina las coordenadas del enemigo y hunde todos sus barcos antes que él los tuyos.
+fruit_matching|Intercambia frutas para juntar tres o más. Tienes más de 100 niveles por delante.
+skee_ball|Haz rodar la bola por la rampa hasta los aros de más puntos. Juega contra gente de todo el mundo.
+dd_wording|Usa las letras que tienes para formar palabras y llenar las casillas. Buena práctica para tu vocabulario.
+snake_blast|Una versión moderna del Snake. Evita a las gigantes, crece y luego pasa de presa a cazadora.
+feed_my_monster|Tu monstruo tiene hambre. Lleva el dulce entre los obstáculos y déjalo caer en la jaula.
+greedy_rabbit|Ayuda a un conejo hambriento a recoger zanahorias y abrir el portal. Tres estrellas si no te dejas nada.
+gpt_ouija|Escribe una pregunta y deja que el tablero embrujado deletree la respuesta. Un juego travieso dirigido por IA.
+coloring_book_animals|Seis animales y 24 colores. Elige uno y píntalo tan alegre como quieras.
+tetris_sand|Los bloques caen y se deshacen en arena. Rellena los huecos que dejan los granos y busca un nuevo récord.
+draw_in|Calcula a ojo el largo del contorno y dibuja una línea que alcance justo para rodearlo.
+2048_merge|Suelta y fusiona números iguales hasta llegar a 2048. Guárdate algo de espacio.
+baby_cathy_1st_christmas|Es la primera Navidad de la bebé Cathy. Ayuda a sus padres a tenerlo todo listo para el gran día.
+2_for_2|Conecta números iguales para duplicarlos. Sigue hasta que no queden movimientos.
+parkours_edge|Salta entre edificios altos y haz equilibrio sobre postes y tablones. Mejor no mires abajo.
+pac_rat|Un ratón hambriento quiere todo el queso del tablero. Recógelo y mantente lejos de los gatos.
+swing_robber|Balancéate con la cuerda de tejado en tejado. Si calculas mal el largo, el ladrón no llega.
+bouncing_balls|Apunta tus bolas a los bloques numerados y rómpelos antes de que lleguen abajo.
+rock_paper_scissors_v1|Gánale a la máquina a piedra, papel o tijera. Solo puedes perder tres veces, así que piensa cada jugada.
+snake|El clásico juego de la serpiente con modo supervivencia y un modo aventura de 20 niveles.
+solve_math|Arrastra números y símbolos a su sitio para que la ecuación se cumpla. Buen ejercicio para mentes ágiles.
+cute_puppy_dentist|Este cachorro suele sonreír, pero hoy le duele un diente. Alivia el dolor y límpiale la boca.
+magic_poly_3d|Gira una nube de formas hasta que aparezca una imagen. Descubre animales, objetos y personajes.
+battles_of_sorogh|Entrena tropas, conquista castillos y protege los tuyos. Cada ataque deja un hueco en tu defensa.
+roxie_kitchen_christmas_cake|Roxie prepara un pastel navideño para sus amigos y su familia. Ayúdala a mezclar, hornear y decorar.
+maria_s_christmas_party_dressup|María da una fiesta de Navidad cada año. Elige su vestido, los accesorios y su look navideño.
+running_santa|Papá Noel corre por los tejados a lo largo de 21 niveles. Salta a tiempo y recoge los regalos.
+tower_defence|Coloca torres junto al camino y mejóralas a medida que llegan enemigos más fuertes.
+t-rex_runner_v1|Ayuda al T-Rex a saltar cactus y dinos voladores. Un solo botón, un desierto infinito.
+cox|Parece sencillo, pero no lo es. Guía un bloque por 30 niveles de plataformas durísimos.
+funny_camping_day|Los animales se van de acampada. Monta las tiendas, reúne provisiones y disfruta del día con ellos.
+cat_vs_dog|Un gato salta de plataforma en plataforma con perros de por medio. Recoge objetos y llega más lejos.
+t-rex_runner|Una carrera de T-Rex a todo color. Salta los cactus, evita los pterodáctilos y marca una nueva distancia.
+save_or_die|Quince rehenes están encerrados en cabañas vigiladas. Planea tu ruta, compra armas y libéralos a todos.
+abandoned_island|Los zombis han tomado la isla. Busca salud y munición, y mejora tus habilidades al subir de nivel.
+silent_soldier_3d|Te envían a encontrar a un enemigo desconocido. Lee el mapa, elige tu arma y completa la misión.
+interstellar_legends|Comanda una nave, explora planetas y alíate con otros para expandirte por las estrellas.
+brutal_wanderer_2|Más misiones, más monstruos y armas más potentes. Mutantes y goblins te están esperando.
+fairy_makeup_lily|Lily sueña con ser el hada más grande de todas. Elige su maquillaje, su vestido y sus adornos.
+sharkosaurus_rampage|Un tiburón dinosaurio de laboratorio se ha escapado. Pisa, muerde y arrasa toda la isla.
+the_boy_and_the_golem|Un niño y su gólem de piedra buscan a su padre. Resuelve acertijos y lucha contra enemigos con los dos.
+wolf_simulator|Vive como un lobo en un bosque 3D. Caza, explora y sigue tus instintos para sobrevivir.
+stained_act_1|Lance rompe con todo para proteger a Ophelia. Sigue su historia entre acción y tiroteos.
+monster_rampage|Wolfein, guardián de la Tierra, ha despertado furioso. Agarra, aplasta y devora todo lo que alcances.
+terror_raze|Unos terroristas han tomado un banco y a su personal. Entra, acaba con ellos y rescata a los rehenes.
+magic_run_io|Un pequeño poni compite con otros por pasteles y fruta. Come, crece y corre más rápido.
+spiders_arena|Arañas gigantes contra tus armas. Mantén la distancia y consigue la mayor puntuación posible.
+puppy_house|Llega el invierno y tu cachorro necesita una casita. Mide, corta y constrúyela en el patio.
+cute_pet_dentist_salon|A un pobre gato le duelen las muelas. Limpia, repara y cepilla hasta que vuelva a comer con gusto.
+fashion_pet_doctor|Atiende como veterinario a un cachorro enfermo. Revisa su salud, cúralo y termina con un conjunto adorable.
+spiders_arena_2|Arañas más grandes, oleada tras oleada. Elige un arma, no dejes de moverte y sobrevive.
+dead_city|Todos en la ciudad son zombis. Apunta bien y recarga antes de que te alcance la próxima oleada.
+lily_slacking_school_mobile|La clase de historia es un aburrimiento, así que juega a escondidas. Que no se dé cuenta el profesor.
+blonde_sofia_dating_vinder|Sofía busca una cita para su noche de cine. Mira los perfiles y ayúdala a elegir.
+warzone_mercenaries|El enemigo ocupa nuestra base. Despéjala a pie o entra a lo grande con un tanque.
+mega_mechs_assembling|Los alienígenas atacan y los robots gigantes son la respuesta. Construye tu mecha y llévalo a la batalla.
+path_of_hero|Te han derribado sobre una isla llena de soldados. Sobrevive, descubre su secreto y busca cómo salir.
+tanks_3d_online|Batallas de tanques online por equipos. Colaboren y destruyan más tanques que el otro bando.
+battle_tank|Adéntrate con tu tanque en tierra hostil junto a tus aliados. Cuidado con las bombas y los blindados enemigos.
+sky_war|Pilota un avión estadounidense de la Segunda Guerra Mundial y despeja el cielo en combates aéreos clásicos.
+warzone_online_mp|Han capturado tu base. Avanza, despeja la zona y recupérala.
+army_recoup_island|Un intenso shooter en primera persona en una isla. Elige misiones de campaña o supervivencia sin fin.
+desert_claw_rising|Completa misiones militares en el desierto con una amplia variedad de armas.
+cave_war|Despiertas cautivo en una cueva con solo un cuchillo. Quítales munición a los guardias y ábrete paso.
+wwii_seige|Defiende la trinchera para que tus compañeros puedan escapar. Cada oleada que resistes salva vidas.
+base_defense|Defiende una base militar en equipo. Comparte botiquines, vigila todos los flancos y aguanta cuanto puedas.
+king_of_fishing_2|Apunta un cañón desde el fondo del mar y atrapa coloridos bancos de peces. Los más grandes dan más monedas.
+mia_s_celeb_diary|Mia quiere un té de burbujas, pero hay fotógrafos afuera. Crea un disfraz para que pase desapercibida.
+vivienne_lifestyle_paris_couture|Viste a Vivienne para la Semana de la Moda de París con looks de diseñador, maquillaje y accesorios.
+spartan_defence|Coloca espartanos futuristas en cada carril para frenar a los invasores. Combina tiradores y escuderos.
+jewels_kingdom|Junta tres o más gemas en un reino del bosque y cumple cada objetivo antes de quedarte sin movimientos.
+squad_friends_last_stand|Tu escuadrón dispara solo mientras te mueves y eliges mejoras. Recluta héroes y sobrevive a la horda.
+happy_farm_crush_saga|Intercambia cultivos y frutas para juntar tres en una granja alegre. Cumple los objetivos nivel a nivel.
+warrior_defends|Construye torres de arqueros y cuarteles y comanda héroes contra oleadas de monstruos.
+vivienne_s_lifestyle_elite_academy|Prepara a Vivienne para una escuela exclusiva con blazers de estilo preppy y accesorios elegantes.
+fast_food_universe_webgl|Empieza con un puestito de hamburguesas y conviértelo en una cadena. Cocina, sirve y contrata por el camino.
+snake_rush_3d|Conduce una serpiente por una pista 3D. Come para crecer, recoge monedas y evita las paredes.
+vivienne_lifestyle_royal_polo|Un día en el club de polo exige el look adecuado. Viste a Vivienne de las botas al sombrero.
+halloween_style_fit|Mezcla disfraces terroríficos, maquillaje temático y accesorios para crear tu propio look de Halloween.
+vivienne_s_lifestyle_midnight_gala|Viste a Vivienne para una elegante gala nocturna. Elige el vestido, el maquillaje y las joyas.
+hero_tower_clash|Compara los números antes de atacar. Vence primero a los monstruos débiles, hazte fuerte y conquista la torre.
+crazy_long_runner_3d|Recoge los anillos que coincidan para alargar a tu corredor y evita las barreras giratorias.
+vivienne_s_lifestyle_alpine_retreat|Cumbres nevadas y moda acogedora. Arma el vestuario de Vivienne para sus vacaciones de invierno.
+castle_story_webgl|Resuelve niveles de combinar tres para ayudar a Alice a restaurar un viejo castillo y descubrir secretos familiares.
+circle_shooter_3d|Apunta al círculo giratorio y dispara en el momento exacto. La precisión importa más que la velocidad.
+build_up_3d|Detén cada capa en movimiento justo encima de la anterior y construye la torre más alta que puedas.

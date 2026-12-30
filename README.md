@@ -45,6 +45,10 @@ Mỗi lần đăng, `tao-trang.ps1` tạo từ `static/index.html` và `static/g
 
 Không cần sửa các file này bằng tay. Ngôn ngữ mặc định là `const DL` trong `static/index.html`. Mỗi game trong `games.js` phải nằm trên một dòng. Khi bỏ một game, trang cũ của nó vẫn còn trong bucket, hãy xóa trong Yandex Cloud.
 
+## Giới thiệu game
+
+Bài giới thiệu nằm trong thư mục `gioi-thieu`, mỗi ngôn ngữ một file (`vi.txt`, `en.txt`...). Mỗi dòng là `tên-game|bài giới thiệu`, tên game lấy từ cuối link nhúng, ví dụ `slope`. Bài này hiện ở trang game và làm mô tả cho Google. Game chưa có dòng nào thì dùng mô tả mẫu. `duoi-mo-ta.txt` là câu thêm vào cuối mô tả khi còn chỗ.
+
 ## Đăng bài mới
 
 Trong thư mục `posts` trên GitHub, chọn **Add file > Create new file**:

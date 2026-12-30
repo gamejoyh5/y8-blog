@@ -1,0 +1,11 @@
+en|Play {n} free on Y8, no download.
+id|Main {n} gratis di Y8, tanpa unduh.
+vi|Chơi {n} miễn phí trên Y8, không cần tải.
+ja|{n}をY8で無料プレイ。
+tw|在 Y8 免費玩 {n}，免下載。
+hi|{n} को Y8 पर मुफ़्त खेलें।
+pt|Jogue {n} grátis no Y8, sem baixar.
+es|Juega gratis a {n} en Y8, sin descargas.
+th|เล่น {n} ฟรีที่ Y8 ไม่ต้องดาวน์โหลด
+fil|Laruin ang {n} nang libre sa Y8, walang download.
+cn|在 Y8 免费玩 {n}，无需下载。

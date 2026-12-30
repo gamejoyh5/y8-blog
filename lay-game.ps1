@@ -72,6 +72,10 @@ foreach ($c in 'xmas', 'rpg', 'fun', 'strategy', 'kids', 'arcade', 'puzzle') {
 }
 foreach ($g in $new) { if ($picked.Contains($g.url)) { $picked[$g.url].n = $true } else { $g.n = $true; $picked[$g.url] = $g; $count[$g.c] = [int]$count[$g.c] + 1 } }
 
+# Hai game trung ten thi them so phia sau de tieu de khong trung nhau
+$seen = @{}
+foreach ($g in $picked.Values) { $k = $g.t; $seen[$k] = [int]$seen[$k] + 1; if ($seen[$k] -gt 1) { $g.t = "$k $($seen[$k])" } }
+
 $lines = foreach ($g in $picked.Values) {
   $o = [ordered]@{ t = $g.t; c = $g.c; img = $g.img; url = $g.url; w = $g.w; h = $g.h; p = $g.p }
   if ($g.n) { $o.n = $true }

@@ -83,11 +83,11 @@ $template = Set-Once $template '(?<=id="ogd" content=")[^"]*' '@@DESC@@'
 $template = Set-Once $template '(?<=id="ogi" content=")[^"]*' '@@IMG@@'
 $template = Set-Once $template '<style>[\s\S]*?</style>' "<link rel=`"stylesheet`" href=`"app.css?v=$(Get-Hash $css)`">"
 $template = Set-Once $template '<main id="app"></main>' '<main id="app">@@MAIN@@</main>'
-$template = Set-Once $template '<script src="games.js"></script>\s*<script>[\s\S]*?</script>' "<script>window.R='@@ROUTE@@';window.LG='@@LG@@'</script>`n<script src=`"games.js?v=$gamesHash`"></script>`n<script src=`"app.js?v=$(Get-Hash $js)`"></script>"
+$template = Set-Once $template '<script src="games.js"></script>\s*<script>[\s\S]*?</script>' "<script>window.R='@@ROUTE@@';window.LG='@@LG@@'@@INTRO@@</script>`n<script src=`"games.js?v=$gamesHash`"></script>`n<script src=`"app.js?v=$(Get-Hash $js)`"></script>"
 # Bài giới thiệu cuối trang chỉ có ở trang chủ tiếng Việt, trang khác chỉ giữ nút mà script cần
 $about = '(?<=<section id="about" lang="vi" hidden>)[\s\S]*?(?=</section>)'
 $plain = Set-Once $template $about '<button id="ab"></button>'
-$marks = '@@(LANG|BASE|TITLE|CANON|DESC|IMG|MAIN|ROUTE|LG)@@'
+$marks = '@@(LANG|BASE|TITLE|CANON|DESC|IMG|MAIN|ROUTE|LG|INTRO)@@'
 $script:urls = New-Object Collections.Generic.List[string]
 
 function Convert-Links($t) {
@@ -96,8 +96,23 @@ function Convert-Links($t) {
   $t
 }
 # Trang chủ gốc là "/"; trang chủ ngôn ngữ khác ghi rõ index.html để không phụ thuộc cách máy chủ mở thư mục
+function Get-JsText($t) { '"' + $t.Replace('\', '\\').Replace('"', '\"').Replace('<', '\u003c') + '"' }
+# File gioi-thieu/<ngôn ngữ>.txt: mỗi dòng "tên-game|bài giới thiệu"
+function Get-Lines($name) {
+  $o = @{}; $file = Join-Path (Join-Path $PSScriptRoot 'gioi-thieu') "$name.txt"
+  if (-not (Test-Path $file)) { return $o }
+  $no = 0
+  foreach ($line in [IO.File]::ReadAllLines($file, $utf8)) {
+    $no++; if (-not $line.Trim()) { continue }
+    $k, $v = $line.Split([char[]]'|', 2)
+    if (-not "$v".Trim() -or $o.ContainsKey($k)) { throw "gioi-thieu/$name.txt dòng ${no}: thiếu nội dung hoặc trùng tên game" }
+    $o[$k] = $v.Trim()
+  }
+  $o
+}
+$tails = Get-Lines 'duoi-mo-ta'
 function Get-Url($lang, $path) { if ($lang -ne $dl) { "$site/$lang/$path" } elseif ($path -eq 'index.html') { "$site/" } else { "$site/$path" } }
-function Write-Page($path, $route, $title, $desc, $img, $main, $index = $true) {
+function Write-Page($path, $route, $title, $desc, $img, $main, $index = $true, $intro = $null) {
   $full = $pre + $path
   $canon = ''
   if ($site) {
@@ -112,6 +127,7 @@ function Write-Page($path, $route, $title, $desc, $img, $main, $index = $true) {
   $v = @{
     LANG = $htmlLang; LG = $lang; ROUTE = $route; MAIN = $main; CANON = $canon
     BASE = if ($depth) { "`n<base href=`"$('../' * $depth)`">" } else { '' }
+    INTRO = if ($intro) { ';window.INTRO=[' + (Get-JsText $intro) + ',' + (Get-JsText $desc) + ']' } else { '' }
     TITLE = Get-Html $title; DESC = Get-Html $desc
     IMG = Get-Html $(if ($img) { $img } else { $logo })
   }
@@ -153,6 +169,11 @@ foreach ($lang in $langs) {
   $homeParts = [regex]::Split((Convert-Links $template), $marks)
   $plainParts = [regex]::Split((Convert-Links $plain), $marks)
 
+  $intros = Get-Lines $lang
+  $none = @($games | Where-Object { -not $_.d -and -not $intros.ContainsKey($_.slug) }).Count
+  if ($none) { Write-Output "${lang}: $none game chưa có giới thiệu, dùng mô tả mẫu" }
+  # Google hiện khoảng 160 chữ cái, hoặc khoảng 80 chữ Trung/Nhật
+  $max = if ('ja', 'tw', 'cn' -contains $lang) { 85 } else { 160 }
   $catLinks = '<ul>' + (@(foreach ($c in $cats) { "<li><a href=`"${pre}categories/$c.html`">$(Get-Html $ct[$c])</a></li>" }) -join '') + '</ul>'
   Write-Page 'index.html' '' $x[0] $x[1] '' "<h1>$(Get-Html $x[0])</h1><p>$(Get-Html $x[1])</p>$catLinks$(Get-GameLinks $byList.hot)"
   foreach ($c in $cats) {
@@ -161,10 +182,15 @@ foreach ($lang in $langs) {
   }
   foreach ($g in $games) {
     $desc = Format-Text $x[5] $g.t $(if ($vi) { $vc[$g.c] -replace '^G', 'g' } else { $cn[$g.c] })
-    $text = if ($g.d) { $g.d } else { $desc }
+    $own = if ($g.d) { $g.d } else { $intros[$g.slug] }
+    $text = if ($own) { $own } else { $desc }
+    if ($own) {
+      $desc = $own
+      if ($tails[$lang]) { $long = "$own $($tails[$lang].Replace('{n}', $g.t))"; if ($long.Length -le $max) { $desc = $long } }
+    }
     $rel = @(foreach ($o in $byCat[$g.c]) { if ($o.slug -ne $g.slug) { $o } }) | Select-Object -First 14
     $pic = if ($g.img) { "<img src=`"$(Get-Html $g.img)`" alt=`"$($g.html)`" width=`"380`" height=`"285`">" } else { '' }
-    Write-Page "games/$($g.slug).html" "g/$($g.slug)" "$($g.t) - $($x[2])" $desc $g.img "<h1>$($g.html)</h1>$pic<p>$(Get-Html $text)</p><p><a href=`"${pre}categories/$($g.c).html`">$(Get-Html $ct[$g.c])</a></p>$(Get-GameLinks $rel)"
+    Write-Page "games/$($g.slug).html" "g/$($g.slug)" "$($g.t) - $($x[2])" $desc $g.img "<h1>$($g.html)</h1>$pic<p>$(Get-Html $text)</p><p><a href=`"${pre}categories/$($g.c).html`">$(Get-Html $ct[$g.c])</a></p>$(Get-GameLinks $rel)" $true $own
   }
   foreach ($k in $used) {
     # Thẻ dưới 3 game quá mỏng nên không đưa vào sitemap
