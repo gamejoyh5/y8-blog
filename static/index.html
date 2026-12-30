@@ -63,6 +63,9 @@ dialog a:hover{background:var(--soft)}dialog i{width:30px;height:30px;border-rad
 #about{max-width:1708px;margin:auto;padding:0 64px 50px}#about>div{border:1px solid var(--line);border-radius:18px;padding:28px}#about h3{font-size:20px;line-height:1.3;font-weight:800;margin:28px 0 8px}#about p{margin:0;color:var(--mute)}#about ul{margin:0;padding-left:20px;color:var(--mute)}#about li{margin:6px 0}#about b,#about li a,#about p a{color:var(--ink)}#about li a,#about p a{text-decoration:underline;text-underline-offset:3px}#about details{border-top:1px solid var(--line);padding:12px 0}#about summary{cursor:pointer;font-weight:700}#about details p{padding-top:6px}
 footer{border-top:1px solid var(--line);color:var(--mute)}footer div{max-width:1790px;margin:auto;padding:26px 60px;font-size:15px}
 footer p{margin:0;max-width:70ch}
+#dlg{width:314px;padding:0 14px 20px}#dlg .dh{position:sticky;top:0;background:var(--card);justify-content:flex-start;gap:6px;padding:10px 0;margin:0;z-index:1}#dlg .dh a{padding:0}
+#dlg nav{border-top:1px solid var(--line);padding:8px 0}#dlg nav:first-of-type{border:0}#dlg nav a{min-height:44px;font-weight:700;font-size:15px;line-height:1.3}#dlg i{flex:none;width:26px;height:26px;color:var(--mute)}#dlg i svg{width:24px}[data-theme=dark] #dlg i[style]{filter:brightness(1.7)}#dlg small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+#lk{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;padding:0 16px;margin:0 0 16px;font-weight:700;cursor:pointer}#lk svg{width:20px}#lk[aria-pressed=true]{background:#8a4fd0;border-color:#8a4fd0;color:#fff}
 .tags a,.tags button{display:inline-flex;align-items:center;gap:7px}.tags i{font-style:normal;font-size:17px;line-height:1}.tags .all{background:var(--line)}
 .tags button,.tags select{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer}.tags button svg{width:15px;flex:none;color:var(--mute)}.tags button:hover{text-decoration:underline}.tags select{border-radius:10px;height:40px;padding:0 8px}
 #about h2{display:flex;align-items:center;gap:12px}#about h2 svg{flex:none;width:36px;height:36px;padding:7px;border-radius:10px;background:var(--a);color:#fff}
@@ -129,6 +132,7 @@ const SITE='Y8';          // tên web (tên mẫu, đổi ở đây)
 const GAMES=[];                   // thêm game: {t:'Tên game', c:'action', img:'anh.webp', url:'https://...', n:true, d:'Mô tả'}
 /* ======================= */
 const I={menu:'M3 6h18M3 12h18M3 18h18',x:'M5 5l14 14M19 5L5 19',sun:'M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10zM12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M20 4l-2 2M6 18l-2 2',go:'M9 5l7 7-7 7',
+grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',clock:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 7v5l4 2',like:'M7 11v9H3v-9zM7 11l4-8c2 0 3 1 3 3v4h5a2 2 0 0 1 2 2.300l-1.300 6a2 2 0 0 1-2 1.700H7',horn:'M3 10v4h4l9 5V5l-9 5zM19 9c1.500 2 1.500 4 0 6M7 14l1 6h3l-1-5',video:'M4 4h16v16H4zM10 8l6 4l-6 4z',code:'M8 7l-5 5l5 5M16 7l5 5l-5 5',news:'M4 5h13v14H4zM17 9h3v10h-3M7 9h7M7 13h7',page:'M4 4h16v16H4zM8 9h8M8 13h5',browser:'M3 5h18v11H3zM12 7v6M9 10l3 3l3-3M8 20h8',chat:'M4 5h16v11H9l-5 4z',info:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 11v5M12 8v.010',mail:'M3 6h18v12H3zM3 6l9 7l9-7',
 duo:'M8 4a3 3 0 1 0 0 6a3 3 0 0 0 0-6zM16 4a3 3 0 1 0 0 6a3 3 0 0 0 0-6zM2 20c0-9 12-9 12 0M14 14c4-2 8 0 8 6',hot:'M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6c2 1 2 2 2 3c2-2 2-5 2-8z',search:'M10.500 4a6.500 6.500 0 1 0 0 13a6.500 6.500 0 0 0 0-13zM15.500 15.500L21 21',shooting:'M12 5a7 7 0 1 0 0 14a7 7 0 0 0 0-14zM12 2v6M12 16v6M2 12h6M16 12h6',racing:'M5 21V3M5 4h14l-3 4.500l3 4.500H5',arcade:'M12 3a3 3 0 1 0 0 6a3 3 0 0 0 0-6zM12 9v6M4 15h16v6H4z',rpg:'M20 4h-4l-9 9l4 4l9-9zM5 11l8 8M8 16l-4 4',girls:'M12 20C4 14 3 11 3 8.500a4.500 4.500 0 0 1 9-1.500a4.500 4.500 0 0 1 9 1.500C21 11 20 14 12 20z',sports:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18',puzzle:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM16.500 13v7M13 16.500h7',action:'M13 2L4 14h7l-1 8l10-13h-7z',fun:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM8 14c2 3 6 3 8 0M9 9v1M15 9v1',skill:'M12 3l2.800 5.700l6.200.900l-4.500 4.400l1.100 6.200L12 17.300l-5.600 2.900l1.100-6.200L3 9.600l6.200-.900z',strategy:'M12 3l8 3v6c0 5-4 8-8 9c-4-1-8-4-8-9V6z',sim:'M4 20V10l8-6l8 6v10zM10 20v-6h4v6',kids:'M4 5c3-1 6-1 8 1c2-2 5-2 8-1v14c-3-1-6-1-8 1c-2-2-5-2-8-1zM12 6v14',xmas:'M12 3l5 6h-3l4 5h-4l4 4H6l4-4H6l4-5H7zM12 18v3'};
 const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[k]}"/></svg>`;
 const C={shooting:'#8a6414',racing:'#0a7391',arcade:'#3c62c9',rpg:'#1f7d34',girls:'#b82f78',sports:'#2f6f1e',puzzle:'#6a45c2',action:'#b3261e',fun:'#a34b00',skill:'#00756b',strategy:'#4d5b2a',sim:'#4657b8',kids:'#b5391b',xmas:'#a11d33'};
@@ -165,7 +169,7 @@ const G={'cartoon':['Cartoon','Hoạt hình','fun','👀'],'coloring':['Coloring
 const demoTag=(c,j)=>{const a=Object.keys(G).filter(k=>G[k][2]===c);return a.length>8?a.filter((_,i)=>i%8===j):[a[j%a.length]]};
 const gn=k=>G[k][lg==='vi'?1:0];
 const LS={new:[g=>g.n,()=>M[lg][6]],hot:[g=>g.hot,()=>M[lg][7]],orig:[g=>g.o,()=>SITE+' Original Games'],local:[g=>g.m==='local',()=>M[lg][1]],online:[g=>g.m==='online',()=>M[lg][2]]};
-const pick=k=>D.filter(LS[k][0]);
+const pick=k=>LS[k][2]?LS[k][2]():D.filter(LS[k][0]);
 // lang: [top searches, all tags, show more, show less, country]
 const N={en:['Top searches','All tags','Show more','Show less','Country'],id:['Pencarian teratas','Semua tag','Tampilkan lagi','Tampilkan sedikit','Negara'],vi:['Tìm kiếm hàng đầu','Tất cả các thẻ','Hiển thị thêm','Thu gọn','Quốc gia'],ja:['人気の検索','すべてのタグ','もっと表示','閉じる','国'],tw:['熱門搜尋','所有標籤','顯示更多','收合','國家'],hi:['टॉप खोज','सभी टैग','और दिखाएँ','कम दिखाएँ','देश'],pt:['Principais buscas','Todas as tags','Mostrar mais','Mostrar menos','País'],es:['Búsquedas principales','Todas las etiquetas','Mostrar más','Mostrar menos','País'],th:['คำค้นหายอดนิยม','แท็กทั้งหมด','แสดงเพิ่มเติม','แสดงน้อยลง','ประเทศ'],fil:['Mga nangungunang paghahanap','Lahat ng tag','Magpakita pa','Magpakita ng mas kaunti','Bansa'],cn:['热门搜索','所有标签','显示更多','收起','国家']};
 // Từ khóa tìm nhiều theo nước. Viết 'từ hiện ra=từ dùng để tìm' khi hai từ khác nhau.
@@ -188,17 +192,48 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 const D=(GAMES.length?GAMES:K.flatMap((c,i)=>Array.from({length:8},(_,j)=>({c,demo:i*8+j+1,n:j===1,o:j%4===0,hot:j%3===0,m:{2:'local',5:'online'}[j],g:demoTag(c,j)})))).map((g,i)=>({...g,i}));
 let lg=store.get('lang')||'en';if(!L[lg])lg='en';
 tc=store.get('top');if(!TOP[tc])tc=lg==='id'?'id':'th';
+// lang: [recent, liked, recommended, like, empty, videos, developers, publishers, studios, Y8 browser, for Flash games, forum, about, contact]
+const U={
+en:['Recently played','Liked games','Recommended games','Like','Nothing here yet.','Videos','Game developers','Game publishers','Browser game studios','Y8 Browser','For Flash games','Y8 Forum','About us','Contact us'],
+id:['Baru dimainkan','Game yang disukai','Game rekomendasi','Suka','Belum ada apa-apa di sini.','Video','Pengembang game','Penerbit game','Studio game browser','Y8 Browser','Untuk game Flash','Forum Y8','Tentang kami','Hubungi kami'],
+vi:['Đã chơi gần đây','Game đã thích','Game được đề xuất','Thích','Chưa có game nào ở đây.','Video','Các nhà phát triển game','Nhà phát hành game','Các studio game trình duyệt','Trình duyệt Y8','Dành cho game Flash','Diễn đàn Y8','Về chúng tôi','Liên hệ với chúng tôi'],
+ja:['最近遊んだゲーム','いいねしたゲーム','おすすめのゲーム','いいね','まだ何もありません。','動画','ゲーム開発者','ゲームパブリッシャー','ブラウザゲームスタジオ','Y8ブラウザ','Flashゲーム用','Y8フォーラム','Y8について','お問い合わせ'],
+tw:['最近玩過','喜歡的遊戲','推薦遊戲','喜歡','這裡還沒有遊戲。','影片','遊戲開發者','遊戲發行商','網頁遊戲工作室','Y8 瀏覽器','適用於 Flash 遊戲','Y8 論壇','關於我們','聯絡我們'],
+hi:['हाल में खेले गए','पसंद किए गए गेम','सुझाए गए गेम','पसंद करें','यहाँ अभी कुछ नहीं है।','वीडियो','गेम डेवलपर','गेम पब्लिशर','ब्राउज़र गेम स्टूडियो','Y8 ब्राउज़र','Flash गेम के लिए','Y8 फ़ोरम','हमारे बारे में','संपर्क करें'],
+pt:['Jogados recentemente','Jogos curtidos','Jogos recomendados','Curtir','Ainda não há nada aqui.','Vídeos','Desenvolvedores de jogos','Editoras de jogos','Estúdios de jogos de navegador','Navegador Y8','Para jogos em Flash','Fórum Y8','Sobre nós','Fale conosco'],
+es:['Jugados recientemente','Juegos que te gustan','Juegos recomendados','Me gusta','Aún no hay nada aquí.','Vídeos','Desarrolladores de juegos','Editores de juegos','Estudios de juegos de navegador','Navegador Y8','Para juegos Flash','Foro de Y8','Sobre nosotros','Contacto'],
+th:['เล่นล่าสุด','เกมที่ถูกใจ','เกมแนะนำสำหรับคุณ','ถูกใจ','ยังไม่มีเกมที่นี่','วิดีโอ','นักพัฒนาเกม','ผู้เผยแพร่เกม','สตูดิโอเกมเบราว์เซอร์','เบราว์เซอร์ Y8','สำหรับเกม Flash','ฟอรัม Y8','เกี่ยวกับเรา','ติดต่อเรา'],
+fil:['Kamakailang nilaro','Mga nagustuhang laro','Mga inirerekomendang laro','Gusto','Wala pang laman dito.','Mga video','Mga game developer','Mga game publisher','Mga studio ng browser game','Y8 Browser','Para sa mga Flash game','Y8 Forum','Tungkol sa amin','Makipag-ugnayan'],
+cn:['最近玩过','喜欢的游戏','推荐游戏','喜欢','这里还没有游戏。','视频','游戏开发者','游戏发行商','网页游戏工作室','Y8 浏览器','适用于 Flash 游戏','Y8 论坛','关于我们','联系我们']};
+// Đã chơi và đã thích được lưu trên máy của người chơi, không gửi đi đâu
+const gid=g=>g.url||'demo'+g.demo;
+const ids=k=>{try{const a=JSON.parse(store.get(k));return Array.isArray(a)?a:[]}catch(e){return []}};
+const mine=k=>ids(k).map(x=>D.find(g=>gid(g)===x)).filter(Boolean);
+const played=g=>store.set('recent',JSON.stringify([gid(g),...ids('recent').filter(x=>x!==gid(g))].slice(0,30)));
+const recommend=()=>{const s=[...mine('liked'),...mine('recent')],c=new Set(s.map(g=>g.c)),r=D.filter(g=>c.has(g.c)&&!s.includes(g)).sort((a,b)=>!!b.hot-!!a.hot);return (r.length?r:D.filter(g=>g.hot)).slice(0,24)};
+Object.assign(LS,{recent:[null,()=>U[lg][0],()=>mine('recent')],liked:[null,()=>U[lg][1],()=>mine('liked')],rec:[null,()=>U[lg][2],recommend]});
+const MO=['shooting','racing','girls','rpg','sports','puzzle','action','arcade','fun','skill','strategy','sim','kids','xmas'];
+function menu(){const u=U[lg],y='https://'+(lg==='vi'?'vi':'www')+'.y8.com/',li=(h,i,c,t,s)=>`<a href="${h}"${h.startsWith('http')?' target="_blank" rel="noopener"':''}><i${c?` style="color:${c}"`:''}>${ic(i)}</i><span>${t}${s?`<small>${s}</small>`:''}</span></a>`,has=k=>pick(k).length>0;
+return `<div class="dh"><button class="ib" id="cl" aria-label="${T(19)}">${ic('x')}</button><a href="#/" aria-label="${T(5)}">${$('.logo').innerHTML}</a></div>`
++[(has('new')?li('#/l/new','skill','#0a62ab',M[lg][6]):'')+(has('hot')?li('#/l/hot','hot','#e07b00',M[lg][7]):''),
+MO.filter(c=>of(c).length).map(c=>li('#/c/'+c,c,C[c],cn(c))).join(''),
+usedTags().length?li('#/tags','grid','#b82f78',N[lg][1]):'',
+li('#/l/recent','clock','#3a9a1f',u[0])+li('#/l/liked','like','#8a4fd0',u[1])+li('#/l/rec','horn','#d63d6e',u[2]),
+li(y+'anim','video','#2b7fd4',u[5]),
+li('bai-viet.html','news','','Blog')+li('https://developer.y8.com/','code','',u[6])+li(y+'newsroom','news','','Newsroom')+li(y+'games_for_your_website','page','',u[7])+li(y+'studios','sim','',u[8])+li(y+'download-app','browser','',u[9],u[10]),
+[['Reddit','https://www.reddit.com/r/Y8Games/'],['Discord','https://discord.gg/ba9yXhj'],[u[11],'https://forum.y8.com/'],['Instagram','https://www.instagram.com/y8.games/'],['Facebook','https://www.facebook.com/y8gamesofficial'],['X','https://x.com/y8_com'],['YouTube','https://www.youtube.com/@Y8official']].map(x=>li(x[1],'chat','',x[0])).join(''),
+li(y+'about','info','',u[12])+li(y+'contact/new','mail','',u[13])].filter(Boolean).map(x=>`<nav>${x}</nav>`).join('')}
 const T=n=>L[lg][n],cn=c=>T(20)[K.indexOf(c)],nm=g=>g.demo?'Game '+String(g.demo).padStart(2,'0'):g.t;
 const card=g=>`<a class="g" href="#/g/${g.i}"><div class="pic" style="background-color:${C[g.c]}${g.img?`;background-image:url('${esc(encodeURI(g.img))}')`:''}">${g.img?'':ic(g.c)}</div>${g.n?`<span class="new">${T(6)}</span>`:''}<b>${esc(nm(g))}</b></a>`;
 const of=c=>D.filter(g=>g.c===c);
 function home(){const f=Array.from({length:25},(_,k)=>of(K[k%K.length])[k/K.length|0]).filter(Boolean);
 return `<section><h1>${T(1)}</h1><div class="fw"><div class="feat">${f.map(card).join('')}</div><button class="next" aria-label="${T(17)}">${ic('go')}</button></div></section><section><h2>${T(2)}</h2>${K.filter(c=>of(c).length).map(c=>`<div class="row"><a class="cat" style="background:${C[c]}" href="#/c/${c}">${ic(c)}<div><strong>${cn(c)}</strong><span>${of(c).length} ${T(12)}</span></div></a><div class="rail">${of(c).map(card).join('')}</div><button class="next" aria-label="${T(17)}: ${cn(c)}">${ic('go')}</button></div>`).join('')}</section>`+more()}
-const list=(h,a)=>`<a class="back" href="#/">← ${T(11)}</a><h1>${h}</h1>${a.length?`<div class="grid">${a.map(card).join('')}</div>`:`<p class="empty">${T(13)}</p>`}`;
-function game(g){return `<a class="back" href="#/c/${g.c}">← ${cn(g.c)}</a><h1>${esc(nm(g))}</h1><div class="play"><div>${g.url?`<a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener">${T(7)}</a>`:`<p>${T(14)}</p>`}</div></div><div class="info"><h2>${T(8)}</h2><p>${T(18)}</p><h2>${T(9)}</h2><p>${esc(g.d||T(15))}</p></div><section style="margin-top:30px"><h2>${T(10)}</h2><div class="grid">${of(g.c).filter(x=>x!==g).slice(0,6).map(card).join('')}</div></section>`}
+const list=(h,a,e)=>`<a class="back" href="#/">← ${T(11)}</a><h1>${h}</h1>${a.length?`<div class="grid">${a.map(card).join('')}</div>`:`<p class="empty">${e||T(13)}</p>`}`;
+function game(g){if(!g.url)played(g);return `<a class="back" href="#/c/${g.c}">← ${cn(g.c)}</a><h1>${esc(nm(g))}</h1><button id="lk" type="button" data-i="${g.i}" aria-pressed="${ids('liked').includes(gid(g))}">${ic('like')}${U[lg][3]}</button><div class="play"><div>${g.url?`<a class="btn" data-i="${g.i}" href="${esc(g.url)}" target="_blank" rel="noopener">${T(7)}</a>`:`<p>${T(14)}</p>`}</div></div><div class="info"><h2>${T(8)}</h2><p>${T(18)}</p><h2>${T(9)}</h2><p>${esc(g.d||T(15))}</p></div><section style="margin-top:30px"><h2>${T(10)}</h2><div class="grid">${of(g.c).filter(x=>x!==g).slice(0,6).map(card).join('')}</div></section>`}
 function draw(top){const q=nz($('#q').value.trim()),p=location.hash.split('/');let h,t=SITE;
 if(q)h=list(esc($('#q').value),D.filter(g=>hay(g).includes(q)));
 else if(p[1]==='c'&&C[p[2]]){h=list(cn(p[2]),of(p[2]));t=cn(p[2])+' – '+SITE}
-else if(p[1]==='l'&&LS[p[2]]){t=LS[p[2]][1]();h=list(t,pick(p[2]));t+=' – '+SITE}
+else if(p[1]==='l'&&LS[p[2]]){t=LS[p[2]][1]();h=list(t,pick(p[2]),U[lg][4]);t+=' – '+SITE}
 else if(p[1]==='t'&&G[p[2]]){t=gn(p[2]);h=list(t,D.filter(g=>(g.g||[]).includes(p[2])));t+=' – '+SITE}
 else if(p[1]==='tags'){t=N[lg][1];h=`<a class="back" href="#/">← ${T(11)}</a><h1>${t}</h1><div class="tags">${usedTags().map(tagLink).join('')}</div>`;t+=' – '+SITE}
 else if(p[1]==='g'&&D[p[2]]){h=game(D[p[2]]);t=nm(D[p[2]])+' – '+SITE}else h=home();
@@ -206,7 +241,7 @@ const vh=lg==='vi'&&!q&&!p[1];$('#about').hidden=!vh;$('#ab').textContent=N[lg][
 $('#app').innerHTML=h;document.title=t;document.documentElement.lang={tw:'zh-Hant',cn:'zh-Hans',pt:'pt-BR'}[lg]||lg;
 $('#q').placeholder=T(3);$('#ql').textContent=T(3);$('#foot').textContent='© 2026 '+SITE+'. '+T(15);
 $('#sb').setAttribute('aria-label',T(3));$('#menu').setAttribute('aria-label',T(4));$('#theme').setAttribute('aria-label',T(16));
-$('#dlg').innerHTML=`<div class="dh">${T(4)}<button class="ib" id="cl" aria-label="${T(19)}">${ic('x')}</button></div><a href="#/">${T(5)}</a><a href="bai-viet.html">Blog</a>`+K.map(c=>`<a href="#/c/${c}"><i style="background:${C[c]}">${ic(c)}</i>${cn(c)}</a>`).join('');
+$('#dlg').innerHTML=menu();
 if(top)scrollTo(0,0)}
 $('#menu').innerHTML=ic('menu');$('#sb').innerHTML=ic('search');$('#theme').innerHTML=ic('sun');
 $('#lang').innerHTML=Object.entries(L).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');$('#lang').value=lg;
@@ -215,7 +250,7 @@ const th=t=>{document.documentElement.dataset.theme=t;store.set('theme',t)};th(s
 $('#theme').onclick=()=>th(document.documentElement.dataset.theme==='dark'?'light':'dark');
 $('#ab').onclick=()=>{const o=$('#about').classList.toggle('open');$('#ab').setAttribute('aria-expanded',o);$('#ab').textContent=N[lg][o?3:2]};
 $('#app').addEventListener('change',e=>{if(e.target.id==='tc'){tc=e.target.value;store.set('top',tc);draw();$('#tc').focus()}});
-$('#app').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){$('#q').value=b.dataset.q;draw(true)}});
+$('#app').addEventListener('click',e=>{const l=e.target.closest('#lk'),v=e.target.closest('.btn[data-i]');if(v)played(D[v.dataset.i]);if(l){const x=gid(D[l.dataset.i]),a=ids('liked'),on=!a.includes(x);store.set('liked',JSON.stringify(on?[x,...a]:a.filter(y=>y!==x)));l.setAttribute('aria-pressed',on)}const b=e.target.closest('[data-q]');if(b){$('#q').value=b.dataset.q;draw(true)}});
 $('#menu').onclick=()=>$('#dlg').showModal();
 $('#sb').onclick=()=>{const o=$('header').classList.toggle('open');$('#sb').setAttribute('aria-expanded',o);if(o)$('#q').focus();else if($('#q').value){$('#q').value='';draw()}};
 $('#dlg').onclick=e=>{if(e.target===$('#dlg')||e.target.closest('a,#cl'))$('#dlg').close()};
