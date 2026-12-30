@@ -63,6 +63,10 @@ dialog a:hover{background:var(--soft)}dialog i{width:30px;height:30px;border-rad
 #about{max-width:1708px;margin:auto;padding:0 64px 50px}#about>div{border:1px solid var(--line);border-radius:18px;padding:28px}#about h3{font-size:20px;line-height:1.3;font-weight:800;margin:28px 0 8px}#about p{margin:0;color:var(--mute)}#about ul{margin:0;padding-left:20px;color:var(--mute)}#about li{margin:6px 0}#about b,#about li a,#about p a{color:var(--ink)}#about li a,#about p a{text-decoration:underline;text-underline-offset:3px}#about details{border-top:1px solid var(--line);padding:12px 0}#about summary{cursor:pointer;font-weight:700}#about details p{padding-top:6px}
 footer{border-top:1px solid var(--line);color:var(--mute)}footer div{max-width:1790px;margin:auto;padding:26px 60px;font-size:15px}
 footer p{margin:0;max-width:70ch}
+.tags a,.tags button{display:inline-flex;align-items:center;gap:7px}.tags i{display:flex}.tags i svg{width:19px}[data-theme=dark] .tags i{filter:brightness(1.8)}.tags .all{background:var(--line)}
+.tags button,.tags select{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer}.tags button svg{width:15px;flex:none;color:var(--mute)}.tags button:hover{text-decoration:underline}.tags select{border-radius:10px;height:40px;padding:0 8px}
+#about h2{display:flex;align-items:center;gap:12px}#about h2 svg{flex:none;width:36px;height:36px;padding:7px;border-radius:10px;background:var(--a);color:#fff}
+#about:not(.open)>div>:nth-child(n+5):not(#ab){display:none}#ab{border:0;border-radius:10px;background:var(--soft);padding:11px 16px;margin-top:18px;font-size:14px;font-weight:700;cursor:pointer}#ab:hover{text-decoration:underline}
 .mp{background:#3b2a86;color:#fff;border-radius:18px;padding:24px 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:center}.mp h2{margin:0}
 .mp a{border:1px solid #ffffff59;border-radius:14px;padding:14px;text-align:center;font-weight:700}.mp a svg{display:block;width:26px;margin:0 auto 4px}.mp a span{display:block;background:#fff;color:#241a5c;border-radius:9px;padding:9px;margin-top:10px}.mp a:hover{background:#ffffff1f}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.hd h2{margin:0}.hd a{flex:none;background:var(--soft);border-radius:10px;padding:11px 14px;font-size:14px;font-weight:700}
@@ -92,7 +96,7 @@ main{padding:14px 14px 40px}#about{padding:0 14px 40px}h1,h2{font-size:21px;marg
 <dialog id="dlg"></dialog>
 <main id="app"></main>
 <section id="about" lang="vi" hidden><div>
-<h2>Rảnh năm phút? Vào chơi một ván</h2>
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 1 0 0 6a3 3 0 0 0 0-6zM12 9v6M4 15h16v6H4z"/></svg>Rảnh năm phút? Vào chơi một ván</h2>
 <p>Chờ xe, nghỉ trưa hay vừa học xong, bạn chỉ cần mở trình duyệt và chọn một game. Không tải ứng dụng, không tạo tài khoản, không mất tiền. Hết giờ thì đóng tab, lúc nào rảnh lại vào làm ván mới.</p>
 
 <h3>Hôm nay bạn muốn chơi kiểu gì?</h3>
@@ -116,6 +120,7 @@ main{padding:14px 14px 40px}#about{padding:0 14px 40px}h1,h2{font-size:21px;marg
 <details><summary>Có cần đăng ký hay cài đặt gì không?</summary><p>Không. Trang chạy trên các trình duyệt phổ biến như Chrome, Edge, Safari và Firefox, bản cập nhật mới.</p></details>
 <details><summary>Điện thoại có chơi được không?</summary><p>Trang hiển thị tốt trên điện thoại và máy tính bảng. Riêng một số game được làm cho bàn phím nên sẽ hợp với máy tính hơn.</p></details>
 <details><summary>Trẻ em nên bắt đầu từ đâu?</summary><p>Từ mục <a href="#/c/kids">Trẻ em và giáo dục</a>. Phụ huynh nên chơi thử trước và thống nhất thời gian chơi với con.</p></details>
+<button id="ab" type="button" aria-expanded="false"></button>
 </div></section>
 <footer><div><p id="foot"></p></div></footer>
 <script>
@@ -161,15 +166,27 @@ const demoTag=(c,j)=>{const a=Object.keys(G).filter(k=>G[k][2]===c);return [a[j%
 const gn=k=>G[k][lg==='vi'?1:0];
 const LS={new:[g=>g.n,()=>M[lg][6]],hot:[g=>g.hot,()=>M[lg][7]],orig:[g=>g.o,()=>SITE+' Original Games'],local:[g=>g.m==='local',()=>M[lg][1]],online:[g=>g.m==='online',()=>M[lg][2]]};
 const pick=k=>D.filter(LS[k][0]);
-function more(){const m=M[lg],has=k=>pick(k).length>0,o=pick('orig'),tg=Object.keys(G).filter(k=>D.some(g=>(g.g||[]).includes(k))),mp=['local','online'].filter(has),bn=['new','hot'].filter(has);
+// lang: [top searches, all tags, show more, show less, country]
+const N={en:['Top searches','All tags','Show more','Show less','Country'],id:['Pencarian teratas','Semua tag','Tampilkan lagi','Tampilkan sedikit','Negara'],vi:['Tìm kiếm hàng đầu','Tất cả các thẻ','Hiển thị thêm','Thu gọn','Quốc gia'],ja:['人気の検索','すべてのタグ','もっと表示','閉じる','国'],tw:['熱門搜尋','所有標籤','顯示更多','收合','國家'],hi:['टॉप खोज','सभी टैग','और दिखाएँ','कम दिखाएँ','देश'],pt:['Principais buscas','Todas as tags','Mostrar mais','Mostrar menos','País'],es:['Búsquedas principales','Todas las etiquetas','Mostrar más','Mostrar menos','País'],th:['คำค้นหายอดนิยม','แท็กทั้งหมด','แสดงเพิ่มเติม','แสดงน้อยลง','ประเทศ'],fil:['Mga nangungunang paghahanap','Lahat ng tag','Magpakita pa','Magpakita ng mas kaunti','Bansa'],cn:['热门搜索','所有标签','显示更多','收起','国家']};
+// Từ khóa tìm nhiều theo nước. Viết 'từ hiện ra=từ dùng để tìm' khi hai từ khác nhau.
+const TOP={th:['🇹🇭 ไทย','ผี=ghost,gta,chess=board,หมากรุก=board,2คน=2 player,ทำอาหาร=restaurant,เกมผี=ghost,fnf,แต่งตัว=dress,น้ำไฟ=fire,ไพ่=card,น้ำกับไฟ=fire,2 player,ยิงปืน=shooting,ขับรถ=driving,รถ=car,สนุก=fun,gta6=gta,papa,บีบสิว=pimple,roblox,มวย=boxing,horror=ghost,หมากฮอส=checkers,เกม2คน=2 player,ยิง=shooting,uno,football,zombie,ซอมบี้=zombie,ตกปลา=fishing,xo,ต่อสู้=fighting,มายคราฟ=minecraft,car,minecraft,หนอน=worm,granny,pvz'],
+id:['🇮🇩 Indonesia','2 player,catur=board,gta,papas,roblox,chess=board,fish,api air=fire,bola=ball,cooking=restaurant,zombie,uno,ikan=fish,multiplayer,ludo,horror=ghost,sniper,perang=war,stickman,domino,ff,football,poker,boxing,fire and water=fire,mobil=car,fire,car,minecraft,sprunki,bus,badminton,piano,tank,biliard=pool,granny,war,fnf']};
+let tc;
+const multi={local:'2 player multiplayer',online:'multiplayer'};
+const hay=g=>nz([nm(g),cn(g.c),g.c,L.en[20][K.indexOf(g.c)],multi[g.m]||'',...(g.g||[]).flatMap(k=>G[k]?G[k].slice(0,2):[k])].join(' '));
+const usedTags=()=>Object.keys(G).filter(k=>D.some(g=>(g.g||[]).includes(k)));
+const tagLink=k=>`<a href="#/t/${k}"><i style="color:${C[G[k][2]]}">${ic(G[k][2])}</i>${gn(k)}</a>`;
+const topSearch=()=>`<section class="tags ts"><h2>${N[lg][0]}</h2><select id="tc" aria-label="${N[lg][4]}">${Object.keys(TOP).map(k=>`<option value="${k}"${k===tc?' selected':''}>${TOP[k][0]}</option>`).join('')}</select>${TOP[tc][1].split(',').map(x=>{const [a,b]=x.split('=');return `<button data-q="${esc(b||a)}">${ic('search')}${esc(a)}</button>`}).join('')}</section>`;
+function more(){const m=M[lg],has=k=>pick(k).length>0,o=pick('orig'),tg=usedTags(),mp=['local','online'].filter(has),bn=['new','hot'].filter(has);
 return (mp.length?`<section class="mp"><h2>${m[0]}</h2>${mp.map(k=>`<a href="#/l/${k}">${ic(k==='local'?'duo':'sports')}${LS[k][1]()}<span>${m[3]}</span></a>`).join('')}</section>`:'')
 +(o.length?`<section><div class="hd"><h2>${LS.orig[1]()}</h2><a href="#/l/orig">${m[4]}</a></div><div class="fw"><div class="feat">${o.slice(0,25).map(card).join('')}</div><button class="next" aria-label="${T(17)}: ${LS.orig[1]()}">${ic('go')}</button></div></section>`:'')
-+(tg.length?`<section class="tags"><h2>${m[5]}</h2>${tg.map(k=>`<a href="#/t/${k}">${gn(k)}</a>`).join('')}</section>`:'')
++(tg.length?`<section class="tags"><h2>${m[5]}</h2>${tg.slice(0,24).map(tagLink).join('')}<a class="all" href="#/tags">${N[lg][1]}</a></section>`:'')+topSearch()
 +(bn.length?`<section class="two">${bn.map(k=>`<a class="${k}g" href="#/l/${k}">${LS[k][1]()}${ic(k==='new'?'skill':'hot')}</a>`).join('')}</section>`:'')}
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 // Chưa có game thật thì hiện ô mẫu
 const D=(GAMES.length?GAMES:K.flatMap((c,i)=>Array.from({length:8},(_,j)=>({c,demo:i*8+j+1,n:j===1,o:j%4===0,hot:j%3===0,m:{2:'local',5:'online'}[j],g:demoTag(c,j)})))).map((g,i)=>({...g,i}));
 let lg=store.get('lang')||'en';if(!L[lg])lg='en';
+tc=store.get('top');if(!TOP[tc])tc=lg==='id'?'id':'th';
 const T=n=>L[lg][n],cn=c=>T(20)[K.indexOf(c)],nm=g=>g.demo?'Game '+String(g.demo).padStart(2,'0'):g.t;
 const card=g=>`<a class="g" href="#/g/${g.i}"><div class="pic" style="background-color:${C[g.c]}${g.img?`;background-image:url('${esc(encodeURI(g.img))}')`:''}">${g.img?'':ic(g.c)}</div>${g.n?`<span class="new">${T(6)}</span>`:''}<b>${esc(nm(g))}</b></a>`;
 const of=c=>D.filter(g=>g.c===c);
@@ -178,12 +195,13 @@ return `<section><h1>${T(1)}</h1><div class="fw"><div class="feat">${f.map(card)
 const list=(h,a)=>`<a class="back" href="#/">← ${T(11)}</a><h1>${h}</h1>${a.length?`<div class="grid">${a.map(card).join('')}</div>`:`<p class="empty">${T(13)}</p>`}`;
 function game(g){return `<a class="back" href="#/c/${g.c}">← ${cn(g.c)}</a><h1>${esc(nm(g))}</h1><div class="play"><div>${g.url?`<a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener">${T(7)}</a>`:`<p>${T(14)}</p>`}</div></div><div class="info"><h2>${T(8)}</h2><p>${T(18)}</p><h2>${T(9)}</h2><p>${esc(g.d||T(15))}</p></div><section style="margin-top:30px"><h2>${T(10)}</h2><div class="grid">${of(g.c).filter(x=>x!==g).slice(0,6).map(card).join('')}</div></section>`}
 function draw(top){const q=nz($('#q').value.trim()),p=location.hash.split('/');let h,t=SITE;
-if(q)h=list(esc($('#q').value),D.filter(g=>nz(nm(g)+' '+cn(g.c)).includes(q)));
+if(q)h=list(esc($('#q').value),D.filter(g=>hay(g).includes(q)));
 else if(p[1]==='c'&&C[p[2]]){h=list(cn(p[2]),of(p[2]));t=cn(p[2])+' – '+SITE}
 else if(p[1]==='l'&&LS[p[2]]){t=LS[p[2]][1]();h=list(t,pick(p[2]));t+=' – '+SITE}
 else if(p[1]==='t'&&G[p[2]]){t=gn(p[2]);h=list(t,D.filter(g=>(g.g||[]).includes(p[2])));t+=' – '+SITE}
+else if(p[1]==='tags'){t=N[lg][1];h=`<a class="back" href="#/">← ${T(11)}</a><h1>${t}</h1><div class="tags">${usedTags().map(tagLink).join('')}</div>`;t+=' – '+SITE}
 else if(p[1]==='g'&&D[p[2]]){h=game(D[p[2]]);t=nm(D[p[2]])+' – '+SITE}else h=home();
-const vh=lg==='vi'&&!q&&!p[1];$('#about').hidden=!vh;if(vh)t='Game trình duyệt miễn phí, mở lên là chơi – '+SITE;$('#md').content=vh?'Chơi game miễn phí ngay trên trình duyệt: bắn súng, đua xe, giải đố, thể thao và nhiều thể loại khác. Không cần tải, không cần đăng ký.':T(15);
+const vh=lg==='vi'&&!q&&!p[1];$('#about').hidden=!vh;$('#ab').textContent=N[lg][$('#about').classList.contains('open')?3:2];if(vh)t='Game trình duyệt miễn phí, mở lên là chơi – '+SITE;$('#md').content=vh?'Chơi game miễn phí ngay trên trình duyệt: bắn súng, đua xe, giải đố, thể thao và nhiều thể loại khác. Không cần tải, không cần đăng ký.':T(15);
 $('#app').innerHTML=h;document.title=t;document.documentElement.lang={tw:'zh-Hant',cn:'zh-Hans',pt:'pt-BR'}[lg]||lg;
 $('#q').placeholder=T(3);$('#ql').textContent=T(3);$('#foot').textContent='© 2026 '+SITE+'. '+T(15);
 $('#sb').setAttribute('aria-label',T(3));$('#menu').setAttribute('aria-label',T(4));$('#theme').setAttribute('aria-label',T(16));
@@ -194,6 +212,9 @@ $('#lang').innerHTML=Object.entries(L).map(([k,v])=>`<option value="${k}">${v[0]
 $('#lang').onchange=e=>{lg=e.target.value;store.set('lang',lg);draw()};
 const th=t=>{document.documentElement.dataset.theme=t;store.set('theme',t)};th(store.get('theme')||'light');
 $('#theme').onclick=()=>th(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('#ab').onclick=()=>{const o=$('#about').classList.toggle('open');$('#ab').setAttribute('aria-expanded',o);$('#ab').textContent=N[lg][o?3:2]};
+$('#app').addEventListener('change',e=>{if(e.target.id==='tc'){tc=e.target.value;store.set('top',tc);draw();$('#tc').focus()}});
+$('#app').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){$('#q').value=b.dataset.q;draw(true)}});
 $('#menu').onclick=()=>$('#dlg').showModal();
 $('#sb').onclick=()=>{const o=$('header').classList.toggle('open');$('#sb').setAttribute('aria-expanded',o);if(o)$('#q').focus();else if($('#q').value){$('#q').value='';draw()}};
 $('#dlg').onclick=e=>{if(e.target===$('#dlg')||e.target.closest('a,#cl'))$('#dlg').close()};
