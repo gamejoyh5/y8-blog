@@ -32,7 +32,7 @@ const GAMES=[
 ];
 ```
 
-`c` là một trong: `duo`, `action`, `racing`, `puzzle`, `cooking`, `sports`, `sim`, `horror`. `n:true` hiện nhãn Mới. Ảnh đặt trong `static/images`. Khi danh sách trống, trang hiện các ô mẫu.
+`c` là một trong: `shooting`, `racing`, `arcade`, `rpg`, `girls`, `sports`, `puzzle`, `action`, `fun`, `skill`, `strategy`, `sim`, `kids`, `xmas`. `n:true` hiện nhãn Mới. Ảnh đặt trong `static/images`. Khi danh sách trống, trang hiện các ô mẫu.
 
 ## Đăng bài mới
 
