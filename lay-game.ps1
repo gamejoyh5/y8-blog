@@ -71,6 +71,7 @@ $lines = foreach ($g in $picked.Values) {
   if ($g.hot) { $o.hot = $true }
   if (Test-Label $g.labels 'Y8 Original') { $o.o = $true }
   if (Test-Label $g.labels 'Multiplayer|Online Multiplayer') { $o.m = 'online' } elseif (Test-Label $g.labels '2 Players?|Local Multiplayer') { $o.m = 'local' }
+  if (Test-Label $g.labels 'Y8 Highscore') { $o.hs = $true }
   $o.g = @($tagRules.Keys | Where-Object { Test-Label $g.labels $tagRules[$_] })
   ConvertTo-Json $o -Compress
 }

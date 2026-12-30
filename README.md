@@ -32,7 +32,7 @@ var GAMES=[
 ];
 ```
 
-`url` là link nhúng, `w` và `h` là kích thước gốc của game. `c` là một trong: `shooting`, `racing`, `arcade`, `rpg`, `girls`, `sports`, `puzzle`, `action`, `fun`, `skill`, `strategy`, `sim`, `kids`, `xmas`. `n:true` hiện nhãn Mới và đưa vào Game mới, `hot:true` đưa vào Game phổ biến, `o:true` đưa vào Original Games, `m` là `local` hoặc `online` cho game nhiều người chơi, `g` là các thẻ (danh sách trong `const G`). Mục nào chưa có game thì tự ẩn. Ảnh đặt trong `static/images`. Khi danh sách trống, trang hiện các ô mẫu.
+`url` là link nhúng, `w` và `h` là kích thước gốc của game. `c` là một trong: `shooting`, `racing`, `arcade`, `rpg`, `girls`, `sports`, `puzzle`, `action`, `fun`, `skill`, `strategy`, `sim`, `kids`, `xmas`. `n:true` hiện nhãn Mới và đưa vào Game mới, `hot:true` đưa vào Game phổ biến, `o:true` đưa vào Original Games, `m` là `local` hoặc `online` cho game nhiều người chơi, `hs:true` đưa vào Game tính điểm cao, `k` là hướng dẫn cách chơi, `g` là các thẻ (danh sách trong `const G`). Mục nào chưa có game thì tự ẩn. Ảnh đặt trong `static/images`. Khi danh sách trống, trang hiện các ô mẫu.
 
 ## Đăng bài mới
 
