@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Y8</title>
-<meta name="description" id="md" content="">
+<title>Free Online Games - Play Now on Y8</title>
+<meta name="description" id="md" content="Play free online games on Y8: shooting, racing, puzzle, sports, dress up and multiplayer games. Start in your browser on phone or PC, no download needed.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Y8">
+<meta property="og:title" id="ogt" content="Free Online Games - Play Now on Y8">
+<meta property="og:description" id="ogd" content="Play free online games on Y8: shooting, racing, puzzle, sports, dress up and multiplayer games. Start in your browser on phone or PC, no download needed.">
+<meta property="og:image" id="ogi" content="https://img.y8.com/assets/y8/logo-social-8740c6b841d8807a50e324495de20bc47850124ac05cecf792e7412f3f9863e0.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@800&display=swap">
@@ -141,7 +148,7 @@ main.gp{width:100%;padding-top:0}.gl section{padding:0 14px}.gl>div{gap:12px}.gp
 <dialog id="dlg"></dialog>
 <main id="app"></main>
 <section id="about" lang="vi" hidden><div>
-<h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 1 0 0 6a3 3 0 0 0 0-6zM12 9v6M4 15h16v6H4z"/></svg>Rảnh năm phút? Vào chơi một ván</h2>
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 1 0 0 6a3 3 0 0 0 0-6zM12 9v6M4 15h16v6H4z"/></svg>Chơi game trực tuyến miễn phí trên Y8, rảnh năm phút là có ván mới</h2>
 <p>Chờ xe, nghỉ trưa hay vừa học xong, bạn chỉ cần mở trình duyệt và chọn một game. Không tải ứng dụng, không tạo tài khoản, không mất tiền. Hết giờ thì đóng tab, lúc nào rảnh lại vào làm ván mới.</p>
 
 <h3>Hôm nay bạn muốn chơi kiểu gì?</h3>
@@ -292,30 +299,56 @@ const T=n=>L[lg][n],cn=c=>T(20)[K.indexOf(c)],nm=g=>g.demo?'Game '+String(g.demo
 const card=g=>`<a class="g" href="#/g/${slug(g)}"><div class="pic" style="background-color:${C[g.c]}">${g.img?`<img loading="lazy" src="${esc(encodeURI(g.img))}" alt="">`:ic(g.c)}</div>${g.n?`<span class="new">${T(6)}</span>`:''}<b>${esc(nm(g))}</b></a>`;
 const of=c=>D.filter(g=>g.c===c);
 function home(){const f=Array.from({length:25},(_,k)=>of(K[k%K.length])[k/K.length|0]).filter(Boolean);
-return `<section><h1>${T(1)}</h1><div class="fw"><div class="feat">${f.map(card).join('')}</div><button class="next" aria-label="${T(17)}">${ic('go')}</button></div></section><section><h2>${T(2)}</h2>${Object.keys(CA).filter(c=>of(c).length).map(c=>`<div class="row" style="--cc:${CA[c][0]}"><a class="cat" style="background:${CA[c][0]}" href="#/c/${c}">${art(["cb",CA[c][1]])}${art(["cc","characters/"+CA[c][2]])}${ic(c)}<div><strong>${cn(c)}</strong><span>${of(c).length} ${T(12)}</span></div></a><div class="rail">${of(c).map(card).join('')}</div><button class="next" aria-label="${T(17)}: ${cn(c)}">${ic('go')}</button></div>`).join('')}</section>`+more()}
+return `<h1 class="sr">${X[lg][0]}</h1><section><h2>${T(1)}</h2><div class="fw"><div class="feat">${f.map(card).join('')}</div><button class="next" aria-label="${T(17)}">${ic('go')}</button></div></section><section><h2>${T(2)}</h2>${Object.keys(CA).filter(c=>of(c).length).map(c=>`<div class="row" style="--cc:${CA[c][0]}"><a class="cat" style="background:${CA[c][0]}" href="#/c/${c}">${art(["cb",CA[c][1]])}${art(["cc","characters/"+CA[c][2]])}${ic(c)}<div><strong>${cn(c)}</strong><span>${of(c).length} ${T(12)}</span></div></a><div class="rail">${of(c).map(card).join('')}</div><button class="next" aria-label="${T(17)}: ${cn(c)}">${ic('go')}</button></div>`).join('')}</section>`+more()}
 const list=(h,a,e)=>`<a class="back" href="#/">← ${T(11)}</a><h1>${h}</h1>${a.length?`<div class="grid">${a.map(card).join('')}</div>`:`<p class="empty">${e||T(13)}</p>`}`;
 const DC={shooting:'Ngắm chuẩn, bóp cò, đổi chỗ nấp. Từ bắn tỉa một phát ăn ngay đến những trận đấu súng đông người.',racing:'Ô tô, mô tô, xe tải và những khúc cua gắt. Giữ ga hay nhấp phanh là do bạn chọn.',arcade:'Luật chơi vài giây là hiểu, còn điểm cao thì phải tập. Hợp cho lúc rảnh vài phút.',rpg:'Khám phá vùng đất lạ, nâng cấp nhân vật và đi hết câu chuyện theo cách của bạn.',girls:'Phối đồ, trang điểm, làm bánh và chăm sóc. Thỏa sức sáng tạo theo gu của bạn.',sports:'Bóng đá, bóng rổ, bi-a, quần vợt. Vào sân một mình hoặc rủ bạn đấu cùng.',puzzle:'Cờ, xếp hình, mê cung và những câu đố cần nghĩ kỹ trước khi đi nước tiếp theo.',fun:'Những trò ngộ nghĩnh, kỳ quặc và khó đoán. Chơi để cười là chính.',action:'Đấm, đá, kiếm và robot. Phản xạ nhanh hơn đối thủ một nhịp là thắng.',strategy:'Xây tháp, giữ thành, tính trước vài bước. Kế hoạch tốt thắng quân đông.',skill:'Canh đúng nhịp, giữ thăng bằng, không lỡ tay. Thua thì thử lại ngay.',sim:'Mở nhà hàng, trông nông trại, làm bác sĩ. Quản lý mọi thứ theo ý bạn.',xmas:'Ông già Noel, tuyết và quà. Không khí Giáng sinh cho cả nhà.',kids:'Tập đếm, học chữ, nhận biết và ghép hình. Nhẹ nhàng, dễ chơi cho các bé.'};
 let so='hot';
 const sorted=a=>so==='new'?[...a].sort((x,y)=>!!y.n-!!x.n):so==='az'?[...a].sort((x,y)=>nm(x).localeCompare(nm(y))):a;
-function catPage(c){const a=of(c),tg=usedTags().filter(k=>a.some(g=>(g.g||[]).includes(k)));return `<div class="hero" style="background:${CA[c][0]}">${art(['cb',CA[c][1]])}${art(['cc','characters/'+CA[c][2]])}<svg viewBox="0 0 24 24" fill="none" stroke="${C[c]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[c]}"/></svg><div><h1>${cn(c)}</h1><p>${lg==='vi'?DC[c]:T(15)}</p></div></div>${tg.length?`<section class="tags tr"><h2>${S[lg][2]}</h2>${tg.map(tagLink).join('')}</section>`:''}${a.length?`<select id="so" aria-label="${T(2)}">${[['hot',M[lg][7]],['new',M[lg][6]],['az','A–Z']].map(x=>`<option value="${x[0]}"${so===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select><div class="grid">${sorted(a).map(card).join('')}</div>`:`<p class="empty">${T(13)}</p>`}`}
+function catPage(c){const a=of(c),tg=usedTags().filter(k=>a.some(g=>(g.g||[]).includes(k)));return `<div class="hero" style="background:${CA[c][0]}">${art(['cb',CA[c][1]])}${art(['cc','characters/'+CA[c][2]])}<svg viewBox="0 0 24 24" fill="none" stroke="${C[c]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[c]}"/></svg><div><h1>${ct(c)}</h1><p>${lg==='vi'?DC[c]:T(15)}</p></div></div>${tg.length?`<section class="tags tr"><h2>${S[lg][2]}</h2>${tg.map(tagLink).join('')}</section>`:''}${a.length?`<select id="so" aria-label="${T(2)}">${[['hot',M[lg][7]],['new',M[lg][6]],['az','A–Z']].map(x=>`<option value="${x[0]}"${so===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select><div class="grid">${sorted(a).map(card).join('')}</div>`:`<p class="empty">${T(13)}</p>`}`}
 function game(g){if(!g.url)played(g);const rel=of(g.c).filter(x=>x!==g),tg=(g.g||[]).filter(k=>G[k]),hot=pick('hot').filter(x=>x!==g&&x.c!==g.c).slice(0,14);
 return `<div class="gl"><div><div><div class="play${g.url?' on':''}" style="aspect-ratio:${g.w||16}/${g.h||9};${g.img?`background-image:linear-gradient(#0007,#0007),url('${esc(encodeURI(g.img))}')`:''}"><div>${g.url?`<button class="btn" type="button" data-i="${g.i}">▶ ${T(7)}</button>`:`<p>${T(14)}</p>`}</div></div>
 <div class="bar"><div><h1>${esc(nm(g))}</h1><p><a href="#/c/${g.c}">${cn(g.c)}</a></p></div><div class="gb"><button id="lk" type="button" data-i="${g.i}" aria-pressed="${ids('liked').includes(gid(g))}">${ic('like')}${U[lg][3]}</button><button id="sh" type="button">${ic('horn')}<span>${S[lg][3]}</span></button>${g.p?`<a href="${esc(g.p)}" target="_blank" rel="noopener">Y8.com ↗</a>`:''}${g.url?`<button id="fs" type="button" aria-label="Fullscreen">⛶</button>`:''}</div></div></div>
-<div class="box"><h2>${T(9)}</h2><p>${esc(g.d||T(15))}</p>${g.k?`<h2>${T(8)}</h2><p>${esc(g.k)}</p>`:''}</div>
+<div class="box"><h2>${T(9)}</h2><p>${esc(g.d||seo(['','g',slug(g)])[1])}</p>${g.k?`<h2>${T(8)}</h2><p>${esc(g.k)}</p>`:''}</div>
 ${hot.length?`<section><h2>${M[lg][7]}</h2><div class="grid">${hot.map(card).join('')}</div></section>`:''}</div>
 <div>${tg.length?`<div class="box"><h2>${S[lg][2]}</h2><div class="tags">${tg.map(tagLink).join('')}</div></div>`:''}${rel.length?`<div class="box"><h2>${T(10)}</h2><div class="grid">${rel.slice(0,12).map(card).join('')}</div></div>`:''}</div></div>`}
 // Nhiều game có kích thước cố định: giữ khung đúng cỡ gốc rồi phóng/thu cho vừa
 function fit(){const b=$('.play'),f=b&&b.querySelector('iframe');if(!f)return;const w=+f.dataset.w,h=+f.dataset.h,s=Math.min(b.clientWidth/w,b.clientHeight/h);f.style.cssText=`width:${w}px;height:${h}px;transform:translate(${(b.clientWidth-w*s)/2}px,${(b.clientHeight-h*s)/2}px) scale(${s})`}
 addEventListener('resize',fit);document.addEventListener('fullscreenchange',fit);
-function draw(top){const q=nz($('#q').value.trim()),p=location.hash.split('/');let h,t=SITE;
+// Tiêu đề và mô tả cho Google. {n} = tên game, danh mục hoặc thẻ; {c} = danh mục của game
+// lang: [trang chủ, mô tả trang chủ, đuôi tiêu đề, tên danh mục/thẻ, mô tả danh mục/thẻ, mô tả game, trang tất cả thẻ, mô tả trang thẻ]
+const X={
+en:['Free Online Games - Play Now on Y8','Play free online games on Y8: shooting, racing, puzzle, sports, dress up and multiplayer games. Start in your browser on phone or PC, no download needed.','Play Now on Y8','{n} Games','Play free {n} games online on Y8. Pick a game and start right in your browser, on phone or computer, with no download.','Play {n} online for free on Y8. Category: {c}. Runs in your browser with no download. Find more games like {n} here.','All Game Tags','Browse every game tag on Y8 and find free online games by theme, from cars and animals to puzzles and multiplayer.'],
+id:['Game Online Gratis - Main Sekarang di Y8','Main game online gratis di Y8: tembak-tembakan, balapan, puzzle, olahraga, dandan, dan multiplayer. Langsung di browser HP atau PC, tanpa unduh.','Main Sekarang di Y8','Game {n}','Main game {n} online gratis di Y8. Pilih game dan langsung mulai di browser HP atau komputer, tanpa unduh.','Main {n} online gratis di Y8. Game {c} yang berjalan langsung di browser tanpa unduh. Temukan game lain yang mirip {n}.','Semua Tag Game','Lihat semua tag game di Y8 dan temukan game online gratis sesuai tema, dari mobil dan hewan sampai puzzle dan multiplayer.'],
+vi:['Trò chơi trực tuyến miễn phí - Chơi ngay ở Y8','Chơi game trực tuyến miễn phí trên Y8: bắn súng, đua xe, trí tuệ, thể thao, thời trang và nhiều người chơi. Mở trình duyệt là chơi, không cần tải.','Chơi ngay ở Y8','Game {n}','Chơi game {n} trực tuyến miễn phí trên Y8. Chọn game và chơi ngay trên trình duyệt điện thoại hoặc máy tính, không cần tải.','Chơi {n} trực tuyến miễn phí tại Y8. Đây là {c} chạy ngay trên trình duyệt, không cần tải. Xem thêm các game giống {n}.','Tất cả thẻ game','Xem toàn bộ thẻ game trên Y8 và tìm game miễn phí theo chủ đề bạn thích, từ xe hơi, động vật đến giải đố và nhiều người chơi.'],
+ja:['無料オンラインゲーム - Y8で今すぐ遊ぶ','Y8で無料オンラインゲームを遊ぼう。シューティング、レース、パズル、スポーツ、着せ替え、マルチプレイまで、スマホでもPCでもダウンロード不要ですぐ始められます。','Y8で今すぐ遊ぶ','{n}ゲーム','Y8で{n}ゲームを無料でオンラインプレイ。好きなゲームを選んで、スマホやパソコンのブラウザですぐ遊べます。ダウンロードは不要です。','{n}をY8で無料オンラインプレイ。ブラウザですぐ遊べる{c}ゲームで、ダウンロードは不要です。{n}に似たゲームも見つかります。','すべてのゲームタグ','Y8のゲームタグ一覧。車、動物、パズル、マルチプレイなど、好きなテーマから無料オンラインゲームを探せます。'],
+tw:['免費線上遊戲 - 立即在 Y8 遊玩','在 Y8 免費玩線上遊戲：射擊、賽車、益智、運動、換裝和多人遊戲。手機或電腦打開瀏覽器就能玩，不用下載。','立即在 Y8 遊玩','{n}遊戲','在 Y8 免費玩{n}線上遊戲。選一款遊戲，用手機或電腦的瀏覽器立即開始，不用下載。','在 Y8 免費線上玩 {n}。這是一款{c}遊戲，用瀏覽器就能玩，不用下載。還能找到更多類似 {n} 的遊戲。','所有遊戲標籤','瀏覽 Y8 的所有遊戲標籤，依主題尋找免費線上遊戲，從汽車、動物到益智和多人遊戲。'],
+hi:['मुफ़्त ऑनलाइन गेम - Y8 पर अभी खेलें','Y8 पर मुफ़्त ऑनलाइन गेम खेलें: शूटिंग, रेसिंग, पज़ल, स्पोर्ट्स, ड्रेस अप और मल्टीप्लेयर। फ़ोन या PC के ब्राउज़र में तुरंत शुरू करें, डाउनलोड की ज़रूरत नहीं।','Y8 पर अभी खेलें','{n} गेम','Y8 पर {n} गेम मुफ़्त ऑनलाइन खेलें। गेम चुनें और फ़ोन या कंप्यूटर के ब्राउज़र में तुरंत शुरू करें, बिना डाउनलोड के।','Y8 पर {n} मुफ़्त ऑनलाइन खेलें। यह {c} गेम ब्राउज़र में बिना डाउनलोड के चलता है। {n} जैसे और गेम भी देखें।','सभी गेम टैग','Y8 के सभी गेम टैग देखें और कार, जानवर, पज़ल या मल्टीप्लेयर जैसे विषय से मुफ़्त ऑनलाइन गेम खोजें।'],
+pt:['Jogos Online Grátis - Jogue Agora no Y8','Jogue jogos online grátis no Y8: tiro, corrida, quebra-cabeça, esportes, vestir e multijogador. Comece direto no navegador do celular ou PC, sem baixar.','Jogue Agora no Y8','Jogos de {n}','Jogue jogos de {n} online grátis no Y8. Escolha um jogo e comece direto no navegador do celular ou computador, sem baixar.','Jogue {n} online grátis no Y8. Um jogo de {c} que roda no navegador, sem baixar. Veja mais jogos parecidos com {n}.','Todas as Tags de Jogos','Veja todas as tags de jogos do Y8 e encontre jogos online grátis por tema, de carros e animais a quebra-cabeças e multijogador.'],
+es:['Juegos Online Gratis - Juega Ahora en Y8','Juega gratis online en Y8: disparos, carreras, puzles, deportes, vestir y multijugador. Empieza en el navegador del móvil o del PC, sin descargas.','Juega Ahora en Y8','Juegos de {n}','Juega gratis a juegos de {n} online en Y8. Elige uno y empieza en el navegador del móvil o del ordenador, sin descargas.','Juega a {n} online gratis en Y8. Un juego de {c} que funciona en el navegador, sin descargas. Descubre más juegos como {n}.','Todas las Etiquetas de Juegos','Explora todas las etiquetas de juegos de Y8 y encuentra juegos online gratis por tema, de coches y animales a puzles y multijugador.'],
+th:['เกมออนไลน์ฟรี - เล่นเลยที่ Y8','เล่นเกมออนไลน์ฟรีที่ Y8 ทั้งเกมยิง แข่งรถ พัซเซิล กีฬา แต่งตัว และเกมหลายผู้เล่น เริ่มเล่นบนเบราว์เซอร์มือถือหรือคอมได้ทันที ไม่ต้องดาวน์โหลด','เล่นเลยที่ Y8','เกม{n}','เล่นเกม{n}ออนไลน์ฟรีที่ Y8 เลือกเกมแล้วเริ่มเล่นบนเบราว์เซอร์มือถือหรือคอมพิวเตอร์ได้ทันที ไม่ต้องดาวน์โหลด','เล่น {n} ออนไลน์ฟรีที่ Y8 เกมแนว{c}ที่เล่นบนเบราว์เซอร์ได้เลย ไม่ต้องดาวน์โหลด พร้อมเกมอื่นที่คล้ายกับ {n}','แท็กเกมทั้งหมด','ดูแท็กเกมทั้งหมดใน Y8 แล้วค้นหาเกมออนไลน์ฟรีตามธีมที่ชอบ ตั้งแต่รถยนต์ สัตว์ ไปจนถึงพัซเซิลและเกมหลายผู้เล่น'],
+fil:['Libreng Online Games - Maglaro Na sa Y8','Maglaro ng libreng online games sa Y8: barilan, karera, puzzle, sports, dress up at multiplayer. Magsimula agad sa browser ng cellphone o PC, walang download.','Maglaro Na sa Y8','Mga Larong {n}','Maglaro ng mga larong {n} online nang libre sa Y8. Pumili ng laro at magsimula sa browser ng cellphone o computer, walang download.','Laruin ang {n} online nang libre sa Y8. Isang larong {c} na tumatakbo sa browser, walang download. Tingnan din ang mga larong katulad ng {n}.','Lahat ng Game Tag','Tingnan ang lahat ng game tag sa Y8 at humanap ng libreng online games ayon sa tema, mula kotse at hayop hanggang puzzle at multiplayer.'],
+cn:['免费在线游戏 - 立即在 Y8 玩','在 Y8 免费玩在线游戏：射击、赛车、益智、体育、换装和多人游戏。手机或电脑打开浏览器就能玩，无需下载。','立即在 Y8 玩','{n}游戏','在 Y8 免费玩{n}在线游戏。选一款游戏，用手机或电脑的浏览器立即开始，无需下载。','在 Y8 免费在线玩 {n}。这是一款{c}游戏，用浏览器就能玩，无需下载。还能找到更多类似 {n} 的游戏。','所有游戏标签','浏览 Y8 的所有游戏标签，按主题查找免费在线游戏，从汽车、动物到益智和多人游戏。']};
+const VC={shooting:'Game Bắn súng',racing:'Game Đua xe & Lái xe',arcade:'Game Arcade & Cổ điển',rpg:'Game Phiêu lưu & Nhập vai',girls:'Game dành cho Con gái',sports:'Game Thể thao',puzzle:'Game Trí tuệ',action:'Game Hành động & Đối kháng',fun:'Game Vui nhộn',skill:'Game Kỹ năng',strategy:'Game Chiến thuật & Thủ thành',sim:'Game Quản lý & Mô phỏng',kids:'Game Trẻ em & Giáo dục',xmas:'Game Giáng sinh'};
+const fil=(s,n,c)=>s.replace(/\{n\}/g,()=>n).replace(/\{c\}/g,()=>c||'').replace(/ de Para /g,' para ');
+const ct=c=>lg==='vi'?VC[c]:fil(X[lg][3],cn(c));
+const LOGO='https://img.y8.com/assets/y8/logo-social-8740c6b841d8807a50e324495de20bc47850124ac05cecf792e7412f3f9863e0.png';
+function seo(p,q){const x=X[lg],w=t=>t+' - '+x[2],g=p[1]==='g'&&byId(p[2]);
+if(q)return [w($('#q').value.trim()),x[1]];
+if(g)return [w(nm(g)),fil(x[5],nm(g),lg==='vi'?VC[g.c].replace(/^G/,'g'):cn(g.c)),g.img];
+if(p[1]==='c'&&C[p[2]])return [w(ct(p[2])),lg==='vi'?VC[p[2]]+' miễn phí trên Y8. '+DC[p[2]]:fil(x[4],cn(p[2]))];
+if(p[1]==='t'&&G[p[2]])return [w(fil(x[3],gn(p[2]))),fil(x[4],gn(p[2]))];
+if(p[1]==='l'&&LS[p[2]]){const n=LS[p[2]][1]();return [w(n),n+' - Y8. '+T(15)]}
+if(p[1]==='tags')return [w(x[6]),x[7]];
+return [x[0],x[1]]}
+function draw(top){const q=nz($('#q').value.trim()),p=location.hash.split('/');let h;
 if(q)h=list(esc($('#q').value),D.filter(g=>hay(g).includes(q)));
-else if(p[1]==='c'&&C[p[2]]){h=catPage(p[2]);t=cn(p[2])+' – '+SITE}
-else if(p[1]==='l'&&LS[p[2]]){t=LS[p[2]][1]();h=list(t,pick(p[2]),U[lg][4]);t+=' – '+SITE}
-else if(p[1]==='t'&&G[p[2]]){t=gn(p[2]);h=list(t,D.filter(g=>(g.g||[]).includes(p[2])));t+=' – '+SITE}
-else if(p[1]==='tags'){t=N[lg][1];h=`<a class="back" href="#/">← ${T(11)}</a><h1>${t}</h1><div class="tags">${usedTags().map(tagLink).join('')}</div>`;t+=' – '+SITE}
-else if(p[1]==='g'&&byId(p[2])){h=game(byId(p[2]));t=nm(byId(p[2]))+' – '+SITE}else h=home();
-const vh=lg==='vi'&&!q&&!p[1];$('#about').hidden=!vh;$('#ab').textContent=N[lg][$('#about').classList.contains('open')?3:2];if(vh)t='Game trình duyệt miễn phí, mở lên là chơi – '+SITE;$('#md').content=vh?'Chơi game miễn phí ngay trên trình duyệt: bắn súng, đua xe, giải đố, thể thao và nhiều thể loại khác. Không cần tải, không cần đăng ký.':T(15);
-$('#app').className=!q&&p[1]==='g'&&byId(p[2])?'gp':'';$('#app').innerHTML=h;document.title=t;document.documentElement.lang={tw:'zh-Hant',cn:'zh-Hans',pt:'pt-BR'}[lg]||lg;
+else if(p[1]==='c'&&C[p[2]]){h=catPage(p[2])}
+else if(p[1]==='l'&&LS[p[2]])h=list(LS[p[2]][1](),pick(p[2]),U[lg][4]);
+else if(p[1]==='t'&&G[p[2]])h=list(fil(X[lg][3],gn(p[2])),D.filter(g=>(g.g||[]).includes(p[2])));
+else if(p[1]==='tags')h=`<a class="back" href="#/">← ${T(11)}</a><h1>${X[lg][6]}</h1><div class="tags">${usedTags().map(tagLink).join('')}</div>`;
+else if(p[1]==='g'&&byId(p[2]))h=game(byId(p[2]));else h=home();
+const vh=lg==='vi'&&!q&&!p[1];$('#about').hidden=!vh;$('#ab').textContent=N[lg][$('#about').classList.contains('open')?3:2];const se=seo(p,q);$('#md').content=$('#ogd').content=se[1];$('#ogt').content=se[0];$('#ogi').content=se[2]||LOGO;
+$('#app').className=!q&&p[1]==='g'&&byId(p[2])?'gp':'';$('#app').innerHTML=h;document.title=se[0];document.documentElement.lang={tw:'zh-Hant',cn:'zh-Hans',pt:'pt-BR'}[lg]||lg;
 $('#q').placeholder=T(3);$('#ql').textContent=T(3);$('#foot').textContent='© 2026 '+SITE+'. '+T(15);
 $('#sb').setAttribute('aria-label',T(3));$('#menu').setAttribute('aria-label',T(4));$('#theme').setAttribute('aria-label',T(16));
 $('#dlg').innerHTML=menu();
