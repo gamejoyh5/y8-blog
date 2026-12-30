@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trang thử nghiệm - Y8 Blog</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="index.html">Y8 Blog</a></header>
+<main>
+<h1>Deploy thành công</h1>
+<p>Trang này được GitHub tự động đăng lên Yandex Cloud.</p>
+<p>Bạn đã bấm <strong id="count">0</strong> lần.</p>
+<button id="tap" type="button">Bấm thử</button>
+</main>
+<script>
+let count = 0;
+document.getElementById("tap").addEventListener("click", () => {
+  document.getElementById("count").textContent = ++count;
+});
+</script>
+</body>
+</html>
