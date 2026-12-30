@@ -1,4 +1,4 @@
-# Blog tự động đăng lên Yandex Cloud
+# Trang game tự động đăng lên Yandex Cloud
 
 Mỗi lần nhánh `main` trên GitHub thay đổi, GitHub Actions dựng trang web và tải lên bucket Object Storage.
 
@@ -22,6 +22,18 @@ Mỗi lần nhánh `main` trên GitHub thay đổi, GitHub Actions dựng trang 
 
 Không ghi khóa vào bất kỳ file nào trong repo.
 
+## Thêm game
+
+Mở `static/index.html`, tìm `const GAMES=[]` và thêm từng game:
+
+```js
+const GAMES=[
+  {t:"Tên game", c:"action", img:"images/anh.webp", url:"https://...", n:true, d:"Mô tả"},
+];
+```
+
+`c` là một trong: `duo`, `action`, `racing`, `puzzle`, `cooking`, `sports`, `sim`, `horror`. `n:true` hiện nhãn Mới. Ảnh đặt trong `static/images`. Khi danh sách trống, trang hiện các ô mẫu.
+
 ## Đăng bài mới
 
 Trong thư mục `posts` trên GitHub, chọn **Add file > Create new file**:
@@ -34,4 +46,4 @@ Bấm **Commit changes** để đăng. Theo dõi ở tab **Actions**.
 
 ## Xóa bài
 
-Xóa file trong `posts` sẽ gỡ bài khỏi trang chủ, nhưng file HTML cũ vẫn còn trong bucket. Hãy xóa file đó trong Yandex Cloud.
+Xóa file trong `posts` sẽ gỡ bài khỏi trang Blog (`bai-viet.html`), nhưng file HTML cũ vẫn còn trong bucket. Hãy xóa file đó trong Yandex Cloud.

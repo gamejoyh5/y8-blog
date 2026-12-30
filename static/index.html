@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Duo7 Games</title>
+<style>
+:root{--bg:#eef5f1;--card:#fff;--ink:#10312b;--mute:#4d6b64;--head:#0d3b34;--line:#cfe0d9;--a:#ff6f4e;--b:#ffd166;--focus:#0b6bcb}
+[data-theme=dark]{--bg:#0b1f1b;--card:#143029;--ink:#eaf6f1;--mute:#a3c2b8;--head:#071714;--line:#24493f;--focus:#8ec5ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Trebuchet MS","Segoe UI",system-ui,"Noto Sans","Noto Sans JP","Noto Sans TC","Noto Sans Devanagari",sans-serif}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header{background:var(--head);color:#fff;position:sticky;top:0;z-index:5}
+.top{max-width:1400px;margin:auto;padding:10px 20px;display:flex;gap:14px;align-items:center}
+.ib{width:44px;height:44px;flex:none;border:0;border-radius:10px;background:#ffffff1c;color:#fff;cursor:pointer;display:grid;place-items:center}
+.ib svg{width:22px;height:22px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;white-space:nowrap}
+.logo svg{width:44px;height:34px}
+.search{flex:1;max-width:560px;margin:0 auto}
+.search input{width:100%;height:44px;border:0;border-radius:10px;padding:0 16px;background:#fff;color:#10312b}
+.search input::placeholder{color:#56736b;opacity:1}
+.lang{height:44px;border:0;border-radius:10px;background:var(--b);color:#10312b;padding:0 10px;cursor:pointer;font-weight:700}
+main{max-width:1400px;margin:auto;padding:26px 20px 50px}
+h1,h2{font-size:25px;line-height:1.25;margin:0 0 14px;text-wrap:balance}
+section{margin-bottom:34px}
+.feat{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(0,auto);gap:14px}
+.feat .g:first-child{grid-column:span 2;grid-row:span 2}
+.g{display:block;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line);position:relative;min-width:0}
+.pic{aspect-ratio:4/3;display:grid;place-items:center;color:#ffffffd9;background-size:cover;background-position:center}
+.pic svg{width:34%}
+.feat .g:first-child{display:flex;flex-direction:column}.feat .g:first-child .pic{flex:1}
+.g b{display:block;padding:8px 12px 10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.new{position:absolute;left:8px;top:8px;background:var(--b);color:#10312b;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px}
+@media(hover:hover){.g:hover{border-color:var(--a)}.g:hover b{color:var(--a)}[data-theme=light] .g:hover b{color:#b93818}}
+.row{display:grid;grid-template-columns:230px minmax(0,1fr) 44px;gap:14px;align-items:stretch;margin-bottom:16px}
+.cat{border-radius:12px;color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:space-between;min-height:130px}
+.cat svg{width:44px;height:44px}.cat strong{font-size:19px;line-height:1.2;display:block}.cat span{font-size:14px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}.rail .g{flex:0 0 180px;scroll-snap-align:start}
+.next{border:1px solid var(--line);background:var(--card);border-radius:12px;cursor:pointer;display:grid;place-items:center}.next svg{width:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.play{background:#071714;color:#fff;border-radius:14px;aspect-ratio:16/9;max-height:70vh;width:100%;display:grid;place-items:center;text-align:center;padding:20px}
+.btn{display:inline-block;background:var(--a);color:#10312b;border:0;border-radius:10px;padding:12px 26px;font-weight:700;cursor:pointer}
+.info{max-width:68ch;margin-top:20px}.info h2{font-size:20px;margin:20px 0 6px}.info p{margin:0;color:var(--mute)}
+.back{display:inline-block;margin-bottom:14px;padding:10px 0;font-weight:700}
+.empty{padding:40px 0;color:var(--mute)}
+dialog{border:0;margin:0;height:100dvh;max-height:none;width:290px;max-width:86vw;background:var(--card);color:var(--ink);padding:14px}
+dialog::backdrop{background:#0009}
+dialog a{display:flex;gap:12px;align-items:center;min-height:46px;padding:4px 10px;border-radius:10px}
+dialog a:hover{background:var(--bg)}dialog i{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff}dialog i svg{width:19px}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:19px;font-weight:700}
+.dh .ib{background:var(--bg);color:var(--ink)}
+footer{background:var(--head);color:#d5e8e1}footer div{max-width:1400px;margin:auto;padding:26px 20px;font-size:15px}
+footer p{margin:0;max-width:70ch}
+@media(max-width:1000px){.feat{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:700px){
+.top{flex-wrap:wrap;padding:10px 14px;gap:10px}.search{order:8;flex:1 1 calc(100% - 60px);max-width:none;min-width:0;width:calc(100% - 60px)}#theme{order:9}.top{display:grid;grid-template-columns:44px minmax(0,1fr) auto}.lang{order:3}.search{grid-column:1/3;width:100%;margin:0}#theme{justify-self:end}.logo{flex:1;font-size:19px;gap:8px}.logo svg{width:36px}
+.lang{width:104px;padding:0 6px;font-size:14px}.logo{min-width:0}main{padding:18px 14px 40px}h1,h2{font-size:21px}
+.feat{grid-template-columns:repeat(2,1fr);gap:10px}.row{grid-template-columns:1fr}.next{display:none}
+.cat{min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:10px 14px}.cat svg{width:32px;height:32px}
+.rail .g{flex-basis:148px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.play{aspect-ratio:4/3}}
+@media(max-width:350px){.logo svg{display:none}}
+</style>
+</head>
+<body>
+<header><div class="top">
+<button class="ib" id="menu"></button>
+<a class="logo" href="#/"><svg viewBox="0 0 44 34" aria-hidden="true"><circle cx="15" cy="17" r="14" fill="#ff6f4e"/><circle cx="29" cy="17" r="14" fill="#ffd166"/><path d="M22 4.9a14 14 0 0 1 0 24.2a14 14 0 0 1 0-24.2z" fill="#fff"/></svg><span id="brand"></span></a>
+<form class="search" role="search"><label class="sr" for="q" id="ql"></label><input id="q" type="search" autocomplete="off"></form>
+<button class="ib" id="theme"></button>
+<label class="sr" for="lang">Language</label><select class="lang" id="lang"></select>
+</div></header>
+<dialog id="dlg"></dialog>
+<main id="app"></main>
+<footer><div><p id="foot"></p></div></footer>
+<script>
+/* ===== CHỖ ANH SỬA ===== */
+const SITE='Duo7 Games';          // tên web (tên mẫu, đổi ở đây)
+const GAMES=[];                   // thêm game: {t:'Tên game', c:'action', img:'anh.webp', url:'https://...', n:true, d:'Mô tả'}
+/* ======================= */
+const I={menu:'M3 6h18M3 12h18M3 18h18',x:'M5 5l14 14M19 5L5 19',sun:'M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10zM12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M20 4l-2 2M6 18l-2 2',go:'M9 5l7 7-7 7',
+duo:'M8 4a3 3 0 1 0 0 6a3 3 0 0 0 0-6zM16 4a3 3 0 1 0 0 6a3 3 0 0 0 0-6zM2 20c0-9 12-9 12 0M14 14c4-2 8 0 8 6',action:'M13 2L4 14h7l-1 8l10-13h-7z',racing:'M5 21V3M5 4h14l-3 4.5l3 4.5H5',puzzle:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM16.500 13v7M13 16.500h7',cooking:'M4 11h16a8 8 0 0 1-16 0zM8 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4M8 21h8',sports:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18',sim:'M4 20V10l8-6l8 6v10zM10 20v-6h4v6',horror:'M5 21V11a7 7 0 0 1 14 0v10l-3.500-2.500L12 21l-3.500-2.500zM9.500 11v1M14.500 11v1'};
+const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[k]}"/></svg>`;
+const C={duo:'#b5391b',action:'#8a3ffc',racing:'#0a6c9e',puzzle:'#0f7a5a',cooking:'#a85a00',sports:'#2f6f1e',sim:'#4657b8',horror:'#5b2a4a'};
+// lang: [name, top, browse, search, menu, home, new, play, how, about, more, back, count, empty, soon, footer, theme, next, howtext, close, [cats]]
+const L={
+en:['English','Top picks','Browse categories','Search games','Menu','Home','New','Play now','How to play','About this game','You may also like','Back','games','No games found. Try another word.','The game will appear here','Free browser games for phone and computer. No download, no sign-up.','Light or dark','See more','Controls and tips for this game go here.','Close',['2 Player','Action','Racing','Puzzle','Cooking','Sports','Simulation','Horror']],
+id:['Indonesia','Pilihan teratas','Jelajahi kategori','Cari game','Menu','Beranda','Baru','Main sekarang','Cara bermain','Tentang game ini','Mungkin kamu suka','Kembali','game','Game tidak ditemukan. Coba kata lain.','Game akan muncul di sini','Game browser gratis untuk HP dan komputer. Tanpa unduh, tanpa daftar.','Terang atau gelap','Lihat lagi','Kontrol dan tips game ini ditulis di sini.','Tutup',['2 Pemain','Aksi','Balapan','Puzzle','Memasak','Olahraga','Simulasi','Horor']],
+vi:['Tiếng Việt','Lựa chọn nổi bật','Duyệt theo thể loại','Tìm game','Menu','Trang chủ','Mới','Chơi ngay','Cách chơi','Giới thiệu game','Có thể bạn thích','Quay lại','game','Không tìm thấy game. Thử từ khác nhé.','Game sẽ hiện ở đây','Game trình duyệt miễn phí cho điện thoại và máy tính. Không cần tải, không cần đăng ký.','Sáng hoặc tối','Xem thêm','Phần hướng dẫn điều khiển và mẹo chơi nằm ở đây.','Đóng',['2 người chơi','Hành động','Đua xe','Giải đố','Nấu ăn','Thể thao','Mô phỏng','Kinh dị']],
+ja:['日本語','おすすめゲーム','カテゴリーから探す','ゲームを検索','メニュー','ホーム','新作','今すぐ遊ぶ','遊び方','このゲームについて','こちらもおすすめ','戻る','ゲーム','見つかりませんでした。別の言葉でお試しください。','ここにゲームが表示されます','スマホでもパソコンでも遊べる無料ブラウザゲーム。ダウンロードも登録も不要です。','明るさの切り替え','もっと見る','操作方法とコツをここに載せます。','閉じる',['2人用','アクション','レース','パズル','料理','スポーツ','シミュレーション','ホラー']],
+tw:['繁體中文','精選遊戲','瀏覽分類','搜尋遊戲','選單','首頁','新作','立即遊玩','玩法說明','遊戲介紹','你可能也喜歡','返回','款遊戲','找不到遊戲，換個關鍵字試試。','遊戲會顯示在這裡','手機、電腦都能玩的免費網頁遊戲，免下載、免註冊。','切換深淺色','看更多','操作方式與小技巧會放在這裡。','關閉',['雙人','動作','賽車','益智','料理','運動','模擬','恐怖']],
+hi:['हिन्दी','चुने हुए गेम','श्रेणियाँ देखें','गेम खोजें','मेन्यू','होम','नया','अभी खेलें','कैसे खेलें','इस गेम के बारे में','आपको ये भी पसंद आएँगे','वापस','गेम','कोई गेम नहीं मिला। दूसरा शब्द आज़माएँ।','गेम यहाँ दिखेगा','फ़ोन और कंप्यूटर के लिए मुफ़्त ब्राउज़र गेम। न डाउनलोड, न साइन-अप।','लाइट या डार्क','और देखें','कंट्रोल और टिप्स यहाँ लिखे जाएँगे।','बंद करें',['2 खिलाड़ी','एक्शन','रेसिंग','पहेली','कुकिंग','खेल','सिमुलेशन','हॉरर']],
+pt:['Português','Destaques','Ver categorias','Buscar jogos','Menu','Início','Novo','Jogar agora','Como jogar','Sobre este jogo','Você também pode gostar','Voltar','jogos','Nenhum jogo encontrado. Tente outra palavra.','O jogo aparece aqui','Jogos de navegador grátis para celular e computador. Sem baixar, sem cadastro.','Claro ou escuro','Ver mais','Os controles e as dicas do jogo ficam aqui.','Fechar',['2 jogadores','Ação','Corrida','Quebra-cabeça','Culinária','Esportes','Simulação','Terror']],
+es:['Español','Destacados','Explorar categorías','Buscar juegos','Menú','Inicio','Nuevo','Jugar ahora','Cómo jugar','Sobre este juego','También te puede gustar','Volver','juegos','No se encontraron juegos. Prueba otra palabra.','El juego aparecerá aquí','Juegos de navegador gratis para móvil y ordenador. Sin descargas ni registro.','Claro u oscuro','Ver más','Aquí van los controles y consejos del juego.','Cerrar',['2 jugadores','Acción','Carreras','Puzles','Cocina','Deportes','Simulación','Terror']]};
+const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const K=Object.keys(C),$=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+// Chưa có game thật thì hiện ô mẫu
+const D=(GAMES.length?GAMES:K.flatMap((c,i)=>Array.from({length:8},(_,j)=>({c,demo:i*8+j+1,n:j===1})))).map((g,i)=>({...g,i}));
+let lg=store.get('lang')||'en';if(!L[lg])lg='en';
+const T=n=>L[lg][n],cn=c=>T(20)[K.indexOf(c)],nm=g=>g.demo?'Game '+String(g.demo).padStart(2,'0'):g.t;
+const card=g=>`<a class="g" href="#/g/${g.i}"><div class="pic" style="background-color:${C[g.c]}${g.img?`;background-image:url('${esc(encodeURI(g.img))}')`:''}">${g.img?'':ic(g.c)}</div>${g.n?`<span class="new">${T(6)}</span>`:''}<b>${esc(nm(g))}</b></a>`;
+const of=c=>D.filter(g=>g.c===c);
+function home(){const f=[0,1,2,3,4,5,6,7,8].map(k=>of(K[k%8])[k>7?1:0]).filter(Boolean);
+return `<section><h1>${T(1)}</h1><div class="feat">${f.map(card).join('')}</div></section><section><h2>${T(2)}</h2>${K.filter(c=>of(c).length).map(c=>`<div class="row"><a class="cat" style="background:${C[c]}" href="#/c/${c}">${ic(c)}<div><strong>${cn(c)}</strong><span>${of(c).length} ${T(12)}</span></div></a><div class="rail">${of(c).map(card).join('')}</div><button class="next" aria-label="${T(17)}: ${cn(c)}">${ic('go')}</button></div>`).join('')}</section>`}
+const list=(h,a)=>`<a class="back" href="#/">← ${T(11)}</a><h1>${h}</h1>${a.length?`<div class="grid">${a.map(card).join('')}</div>`:`<p class="empty">${T(13)}</p>`}`;
+function game(g){return `<a class="back" href="#/c/${g.c}">← ${cn(g.c)}</a><h1>${esc(nm(g))}</h1><div class="play"><div>${g.url?`<a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener">${T(7)}</a>`:`<p>${T(14)}</p>`}</div></div><div class="info"><h2>${T(8)}</h2><p>${T(18)}</p><h2>${T(9)}</h2><p>${esc(g.d||T(15))}</p></div><section style="margin-top:30px"><h2>${T(10)}</h2><div class="grid">${of(g.c).filter(x=>x!==g).slice(0,6).map(card).join('')}</div></section>`}
+function draw(top){const q=nz($('#q').value.trim()),p=location.hash.split('/');let h,t=SITE;
+if(q)h=list(esc($('#q').value),D.filter(g=>nz(nm(g)+' '+cn(g.c)).includes(q)));
+else if(p[1]==='c'&&C[p[2]]){h=list(cn(p[2]),of(p[2]));t=cn(p[2])+' – '+SITE}
+else if(p[1]==='g'&&D[p[2]]){h=game(D[p[2]]);t=nm(D[p[2]])+' – '+SITE}else h=home();
+$('#app').innerHTML=h;document.title=t;document.documentElement.lang={tw:'zh-Hant',pt:'pt-BR'}[lg]||lg;
+$('#brand').textContent=SITE;$('#q').placeholder=T(3);$('#ql').textContent=T(3);$('#foot').textContent='© 2026 '+SITE+'. '+T(15);
+$('#menu').setAttribute('aria-label',T(4));$('#theme').setAttribute('aria-label',T(16));
+$('#dlg').innerHTML=`<div class="dh">${T(4)}<button class="ib" id="cl" aria-label="${T(19)}">${ic('x')}</button></div><a href="#/">${T(5)}</a><a href="bai-viet.html">Blog</a>`+K.map(c=>`<a href="#/c/${c}"><i style="background:${C[c]}">${ic(c)}</i>${cn(c)}</a>`).join('');
+if(top)scrollTo(0,0)}
+$('#menu').innerHTML=ic('menu');$('#theme').innerHTML=ic('sun');
+$('#lang').innerHTML=Object.entries(L).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');$('#lang').value=lg;
+$('#lang').onchange=e=>{lg=e.target.value;store.set('lang',lg);draw()};
+const th=t=>{document.documentElement.dataset.theme=t;store.set('theme',t)};th(store.get('theme')||'light');
+$('#theme').onclick=()=>th(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('#menu').onclick=()=>$('#dlg').showModal();
+$('#dlg').onclick=e=>{if(e.target===$('#dlg')||e.target.closest('a,#cl'))$('#dlg').close()};
+$('#q').oninput=()=>draw();$('.search').onsubmit=e=>{e.preventDefault();$('#q').blur()};
+document.addEventListener('click',e=>{const n=e.target.closest('.next');if(n){const r=n.previousElementSibling;r.scrollLeft+r.clientWidth>=r.scrollWidth-5?r.scrollTo({left:0,behavior:'smooth'}):r.scrollBy({left:r.clientWidth*.8,behavior:'smooth'})}
+if(e.target.closest('a[href^="#/"]')&&$('#q').value){$('#q').value='';draw(true)}});
+addEventListener('hashchange',()=>draw(true));draw();
+</script>
+</body>
+</html>

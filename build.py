@@ -8,13 +8,13 @@ from pathlib import Path
 
 import markdown
 
-SITE_NAME = "Y8 Blog"
+SITE_NAME = "Duo7 Games"
 SITE_DESCRIPTION = "Bài viết mới nhất"
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 FILENAME = re.compile(r"(\d{4}-\d{2}-\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)\.md")
-RESERVED = {"index", "404"}
+RESERVED = {"index", "404", "bai-viet"}
 
 PAGE = """<!doctype html>
 <html lang="vi">
@@ -104,8 +104,8 @@ def main():
 
     listing = "\n".join(items) or "<li>Chưa có bài viết nào.</li>"
     write_page(
-        "index.html",
-        SITE_NAME,
+        "bai-viet.html",
+        f"Blog - {SITE_NAME}",
         SITE_DESCRIPTION,
         f'<h1>{html.escape(SITE_DESCRIPTION)}</h1>\n<ul class="posts">\n{listing}\n</ul>',
     )
