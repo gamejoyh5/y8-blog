@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Y8</title>
+<meta name="description" id="md" content="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap">
@@ -59,13 +60,14 @@ dialog::backdrop{background:#0009}
 dialog a{display:flex;gap:12px;align-items:center;min-height:46px;padding:4px 10px;border-radius:10px}
 dialog a:hover{background:var(--soft)}dialog i{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff}dialog i svg{width:19px}
 .dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:19px;font-weight:700}
+#about{max-width:1708px;margin:auto;padding:0 64px 50px}#about>div{max-width:72ch}#about h3{font-size:20px;line-height:1.3;font-weight:800;margin:28px 0 8px}#about p{margin:0;color:var(--mute)}#about ul{margin:0;padding-left:20px;color:var(--mute)}#about li{margin:6px 0}#about b,#about li a,#about p a{color:var(--ink)}#about li a,#about p a{text-decoration:underline;text-underline-offset:3px}#about details{border-top:1px solid var(--line);padding:12px 0}#about summary{cursor:pointer;font-weight:700}#about details p{padding-top:6px}
 footer{border-top:1px solid var(--line);color:var(--mute)}footer div{max-width:1790px;margin:auto;padding:26px 60px;font-size:15px}
 footer p{margin:0;max-width:70ch}
-@media(max-width:1100px){:root{--gap:14px}main{padding:22px 20px 40px}footer div{padding:26px 20px}.fw,.row{margin-right:0}
+@media(max-width:1100px){:root{--gap:14px}main{padding:22px 20px 40px}#about{padding:0 20px 40px}footer div{padding:26px 20px}.fw,.row{margin-right:0}
 .feat{--n:6}.row{grid-template-columns:repeat(6,minmax(0,1fr)) 44px}.rail{grid-column:span 4}.rail .g{flex-basis:calc((100% - 3*var(--gap))/4)}}
 @media(max-width:700px){:root{--gap:10px}
 .top{flex-wrap:wrap;padding:10px;gap:4px}.logo svg{width:72px}.lang{width:clamp(76px,calc(100vw - 244px),104px);padding:0 6px;font-size:14px}#sb{display:grid;margin-left:auto}.search{display:none;order:9;flex:1 0 100%;max-width:none}.open .search{display:block}
-main{padding:14px 14px 40px}h1,h2{font-size:21px;margin-bottom:12px}
+main{padding:14px 14px 40px}#about{padding:0 14px 40px}h1,h2{font-size:21px;margin-bottom:12px}
 .fw{grid-template-columns:minmax(0,1fr)}.feat{--n:2.4}.feat .g:first-child{grid-column:auto;grid-row:auto}
 .row{grid-template-columns:minmax(0,1fr)}.cat,.rail{grid-column:auto}.next{display:none}
 .cat{padding:18px 20px;min-height:120px}.cat svg{width:64px}.rail .g{flex-basis:148px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.play{aspect-ratio:4/3}}
@@ -82,6 +84,32 @@ main{padding:14px 14px 40px}h1,h2{font-size:21px;margin-bottom:12px}
 </div></header>
 <dialog id="dlg"></dialog>
 <main id="app"></main>
+<section id="about" lang="vi" hidden><div>
+<h2>Rảnh năm phút? Vào chơi một ván</h2>
+<p>Chờ xe, nghỉ trưa hay vừa học xong, bạn chỉ cần mở trình duyệt và chọn một game. Không tải ứng dụng, không tạo tài khoản, không mất tiền. Hết giờ thì đóng tab, lúc nào rảnh lại vào làm ván mới.</p>
+
+<h3>Hôm nay bạn muốn chơi kiểu gì?</h3>
+<ul>
+<li><b>Có 5 phút:</b> thử <a href="#/c/arcade">Arcade &amp; Cổ Điển</a> hoặc <a href="#/c/skill">Kỹ Năng</a>. Luật dễ hiểu, thua thì chơi lại ngay.</li>
+<li><b>Muốn tim đập nhanh:</b> vào <a href="#/c/shooting">Bắn Nhau</a>, <a href="#/c/racing">Lái xe</a> hoặc <a href="#/c/action">Hành động và đối kháng</a>.</li>
+<li><b>Thích ngồi tính từng nước:</b> <a href="#/c/puzzle">Cân Não</a> và <a href="#/c/strategy">Chiến thuật và Phòng thủ</a> sẽ giữ bạn lại khá lâu.</li>
+<li><b>Muốn thư giãn:</b> mở tiệm, xây nhà, trồng trọt trong <a href="#/c/sim">Quản lý &amp; Sim</a>, hoặc phối đồ trong <a href="#/c/girls">Cho Con Gái</a>.</li>
+<li><b>Có cả buổi tối:</b> chọn một chuyến đi dài trong <a href="#/c/rpg">Phiêu lưu và RPG</a>.</li>
+<li><b>Chơi cùng con:</b> <a href="#/c/kids">Trẻ em và giáo dục</a> có game tập đếm, ghép hình và học chữ.</li>
+</ul>
+
+<h3>Chọn game hợp với máy của bạn</h3>
+<p>Trên điện thoại, hãy bắt đầu với game chỉ cần chạm hoặc vuốt, như giải đố và arcade. Game bắn súng và đua xe thường dễ điều khiển hơn khi có bàn phím và chuột. Nếu game chạy giật, đóng bớt các tab khác rồi tải lại trang; cách này thường có tác dụng với game 3D.</p>
+
+<h3>Tìm nhanh, không phải lướt mãi</h3>
+<p>Gõ tên game hoặc tên thể loại vào ô tìm kiếm. Có dấu hay không dấu đều được, “ban nhau” cũng ra “Bắn Nhau”. Nhãn “Mới” ở góc ảnh cho biết game vừa được thêm. Trang có 11 ngôn ngữ và chế độ ban đêm cho những ván chơi khuya.</p>
+
+<h3>Câu hỏi thường gặp</h3>
+<details><summary>Chơi có mất tiền không?</summary><p>Không. Bạn mở game và chơi miễn phí trên trình duyệt.</p></details>
+<details><summary>Có cần đăng ký hay cài đặt gì không?</summary><p>Không. Trang chạy trên các trình duyệt phổ biến như Chrome, Edge, Safari và Firefox, bản cập nhật mới.</p></details>
+<details><summary>Điện thoại có chơi được không?</summary><p>Trang hiển thị tốt trên điện thoại và máy tính bảng. Riêng một số game được làm cho bàn phím nên sẽ hợp với máy tính hơn.</p></details>
+<details><summary>Trẻ em nên bắt đầu từ đâu?</summary><p>Từ mục <a href="#/c/kids">Trẻ em và giáo dục</a>. Phụ huynh nên chơi thử trước và thống nhất thời gian chơi với con.</p></details>
+</div></section>
 <footer><div><p id="foot"></p></div></footer>
 <script>
 /* ===== CHỖ ANH SỬA ===== */
@@ -122,6 +150,7 @@ function draw(top){const q=nz($('#q').value.trim()),p=location.hash.split('/');l
 if(q)h=list(esc($('#q').value),D.filter(g=>nz(nm(g)+' '+cn(g.c)).includes(q)));
 else if(p[1]==='c'&&C[p[2]]){h=list(cn(p[2]),of(p[2]));t=cn(p[2])+' – '+SITE}
 else if(p[1]==='g'&&D[p[2]]){h=game(D[p[2]]);t=nm(D[p[2]])+' – '+SITE}else h=home();
+const vh=lg==='vi'&&!q&&!p[1];$('#about').hidden=!vh;if(vh)t='Game trình duyệt miễn phí, mở lên là chơi – '+SITE;$('#md').content=vh?'Chơi game miễn phí ngay trên trình duyệt: bắn súng, đua xe, giải đố, thể thao và nhiều thể loại khác. Không cần tải, không cần đăng ký.':T(15);
 $('#app').innerHTML=h;document.title=t;document.documentElement.lang={tw:'zh-Hant',cn:'zh-Hans',pt:'pt-BR'}[lg]||lg;
 $('#q').placeholder=T(3);$('#ql').textContent=T(3);$('#foot').textContent='© 2026 '+SITE+'. '+T(15);
 $('#sb').setAttribute('aria-label',T(3));$('#menu').setAttribute('aria-label',T(4));$('#theme').setAttribute('aria-label',T(16));
