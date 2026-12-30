@@ -39,9 +39,11 @@ var GAMES=[
 Mỗi lần đăng, `tao-trang.ps1` tạo từ `static/index.html` và `static/games.js`:
 
 - `games/<tên>.html`, `categories/<tên>.html`, `tags/<tên>.html`, `lists/<tên>.html`, `tags.html`
+- Các trang trên cho từng ngôn ngữ: ngôn ngữ mặc định ở địa chỉ gốc, ngôn ngữ khác trong thư mục riêng, ví dụ `vi/games/slope.html`
+- `app.css` và `app.js`, phần giao diện dùng chung tách từ `index.html`
 - `sitemap.xml` và `robots.txt`, dùng địa chỉ trong `SITE_URL`
 
-Không cần sửa các file này bằng tay. Ngôn ngữ của trang riêng và ngôn ngữ mặc định là `const DL` trong `static/index.html`. Mỗi game trong `games.js` phải nằm trên một dòng. Khi bỏ một game, trang cũ của nó vẫn còn trong bucket, hãy xóa trong Yandex Cloud.
+Không cần sửa các file này bằng tay. Ngôn ngữ mặc định là `const DL` trong `static/index.html`. Mỗi game trong `games.js` phải nằm trên một dòng. Khi bỏ một game, trang cũ của nó vẫn còn trong bucket, hãy xóa trong Yandex Cloud.
 
 ## Đăng bài mới
 

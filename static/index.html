@@ -260,9 +260,9 @@ return (mp.length?`<section class="mp"><h2>${m[0]}</h2>${mp.map(k=>`<a href="#/l
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 // Chưa có game thật thì hiện ô mẫu
 const D=(GAMES.length?GAMES:K.flatMap((c,i)=>Array.from({length:8},(_,j)=>({c,demo:i*8+j+1,n:j===1,o:j%4===0,hot:j%3===0,m:{2:'local',5:'online'}[j],g:demoTag(c,j)})))).map((g,i)=>({...g,i}));
-// Ngôn ngữ mặc định, cũng là ngôn ngữ của các trang riêng cho Google
+// Ngôn ngữ mặc định, nằm ở địa chỉ gốc. Các ngôn ngữ khác nằm trong thư mục riêng, ví dụ vi/games/slope.html
 const DL='en';
-let lg=store.get('lang')||DL;if(!L[lg])lg=DL;
+let lg=window.LG||store.get('lang')||DL;if(!L[lg])lg=DL;
 tc=store.get('top');if(!TOP[tc])tc=lg==='id'?'id':'th';
 // lang: [recent, liked, recommended, like, empty, videos, developers, publishers, studios, Y8 browser, for Flash games, forum, about, contact]
 const U={
@@ -345,12 +345,16 @@ return [x[0],x[1]]}
 // Khi đăng lên web, tao-trang.ps1 tạo trang riêng cho từng game, danh mục, thẻ và đặt window.R là trang đang mở.
 // Chạy thử thẳng từ static/ thì không có window.R, link vẫn dùng dấu #.
 const R=window.R,DIR={g:'games',c:'categories',t:'tags',l:'lists'};
-const page=(k,x)=>k==='l'&&LS[x][2]?'index.html#/l/'+x:DIR[k]+'/'+x+'.html';
-const links=h=>R===undefined?h:h.replace(/href="#\/([gctl])\/([^"\/]+)"/g,(_,k,x)=>`href="${page(k,x)}"`).replace(/href="#\/tags"/g,'href="tags.html"').replace(/href="#\/"/g,'href="index.html"');
+const LP=lg===DL?'':lg+'/';
+const page=(k,x)=>LP+(k==='l'&&LS[x][2]?'index.html#/l/'+x:DIR[k]+'/'+x+'.html');
+const links=h=>R===undefined?h:h.replace(/href="#\/([gctl])\/([^"\/]+)"/g,(_,k,x)=>`href="${page(k,x)}"`).replace(/href="#\/tags"/g,`href="${LP}tags.html"`).replace(/href="#\/"/g,`href="${LP}index.html"`);
 const where=()=>(location.hash.startsWith('#/')?location.hash:'#/'+(R||'')).split('/');
 // Link cũ có dấu # thì chuyển sang trang riêng
-function moved(){if(R===undefined)return false;const [,k,x]=location.hash.split('/');let to='';
-if(k==='g'&&byId(x))to=page('g',slug(byId(x)));else if(k==='c'&&C[x]&&of(x).length)to=page('c',x);else if(k==='t'&&usedTags().includes(x))to=page('t',x);else if(k==='l'&&LS[x]&&!LS[x][2]&&pick(x).length)to=page('l',x);else if(k==='tags')to='tags.html';
+function moved(){if(R===undefined)return false;
+// Khách đã chọn ngôn ngữ khác thì trang chủ gốc mở đúng ngôn ngữ đó
+const sl=store.get('lang');if(R===''&&lg===DL&&L[sl]&&sl!==DL){location.replace(new URL(sl+'/index.html'+location.hash,document.baseURI));return true}
+const [,k,x]=location.hash.split('/');let to='';
+if(k==='g'&&byId(x))to=page('g',slug(byId(x)));else if(k==='c'&&C[x]&&of(x).length)to=page('c',x);else if(k==='t'&&usedTags().includes(x))to=page('t',x);else if(k==='l'&&LS[x]&&!LS[x][2]&&pick(x).length)to=page('l',x);else if(k==='tags')to=LP+'tags.html';
 if(to)location.replace(new URL(to,document.baseURI));return !!to}
 function draw(top){const q=nz($('#q').value.trim()),p=where();let h;
 if(q)h=list(esc($('#q').value),D.filter(g=>hay(g).includes(q)));
@@ -367,7 +371,7 @@ $('#dlg').innerHTML=links(menu());
 if(top)scrollTo(0,0)}
 $('#menu').innerHTML=ic('menu');$('#sb').innerHTML=ic('search');$('#theme').innerHTML=ic('sun');
 $('#lang').innerHTML=Object.entries(L).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');$('#lang').value=lg;
-$('#lang').onchange=e=>{lg=e.target.value;store.set('lang',lg);draw()};
+$('#lang').onchange=e=>{const v=e.target.value;store.set('lang',v);if(R!==undefined){const [k,x]=R.split('/');location.href=new URL((v===DL?'':v+'/')+(x?DIR[k]+'/'+x:k||'index')+'.html'+location.hash,document.baseURI);return}lg=v;draw()};
 const th=t=>{document.documentElement.dataset.theme=t;store.set('theme',t)};th(store.get('theme')||'light');
 $('#theme').onclick=()=>th(document.documentElement.dataset.theme==='dark'?'light':'dark');
 $('#ab').onclick=()=>{const o=$('#about').classList.toggle('open');$('#ab').setAttribute('aria-expanded',o);$('#ab').textContent=N[lg][o?3:2]};
