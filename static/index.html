@@ -68,7 +68,7 @@ footer p{margin:0;max-width:70ch}
 <body>
 <header><div class="top">
 <button class="ib" id="menu"></button>
-<a class="logo" href="#/"><span id="brand"></span></a>
+<a class="logo" href="#/"><img src="logo.svg" alt="Y8" width="80" height="44"></a>
 <form class="search" role="search"><label class="sr" for="q" id="ql"></label><input id="q" type="search" autocomplete="off"></form>
 <button class="ib" id="theme"></button>
 <label class="sr" for="lang">Language</label><select class="lang" id="lang"></select>
@@ -113,7 +113,7 @@ if(q)h=list(esc($('#q').value),D.filter(g=>nz(nm(g)+' '+cn(g.c)).includes(q)));
 else if(p[1]==='c'&&C[p[2]]){h=list(cn(p[2]),of(p[2]));t=cn(p[2])+' – '+SITE}
 else if(p[1]==='g'&&D[p[2]]){h=game(D[p[2]]);t=nm(D[p[2]])+' – '+SITE}else h=home();
 $('#app').innerHTML=h;document.title=t;document.documentElement.lang={tw:'zh-Hant',pt:'pt-BR'}[lg]||lg;
-$('#brand').textContent=SITE;$('#q').placeholder=T(3);$('#ql').textContent=T(3);$('#foot').textContent='© 2026 '+SITE+'. '+T(15);
+$('#q').placeholder=T(3);$('#ql').textContent=T(3);$('#foot').textContent='© 2026 '+SITE+'. '+T(15);
 $('#menu').setAttribute('aria-label',T(4));$('#theme').setAttribute('aria-label',T(16));
 $('#dlg').innerHTML=`<div class="dh">${T(4)}<button class="ib" id="cl" aria-label="${T(19)}">${ic('x')}</button></div><a href="#/">${T(5)}</a><a href="bai-viet.html">Blog</a>`+K.map(c=>`<a href="#/c/${c}"><i style="background:${C[c]}">${ic(c)}</i>${cn(c)}</a>`).join('');
 if(top)scrollTo(0,0)}

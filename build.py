@@ -26,7 +26,7 @@ PAGE = """<!doctype html>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><a href="index.html">{site}</a></header>
+<header><a href="index.html"><img src="logo.svg" alt="{site}" width="80" height="44"></a></header>
 <main>
 {body}
 </main>
