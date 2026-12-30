@@ -17,7 +17,7 @@ Mỗi lần nhánh `main` trên GitHub thay đổi, GitHub Actions dựng trang 
 1. Tạo repo với nhánh `main`.
 2. Vào **Settings > Secrets and variables > Actions**:
    - Tab **Secrets**: thêm `YC_ACCESS_KEY_ID` và `YC_SECRET_ACCESS_KEY`.
-   - Tab **Variables**: thêm `YC_BUCKET` là tên bucket.
+   - Tab **Variables**: thêm `YC_BUCKET` là tên bucket. Nếu dùng tên miền riêng, thêm `SITE_URL`, ví dụ `https://ten-mien.com`.
 3. Đưa toàn bộ file lên repo, gồm cả thư mục `.github`.
 
 Không ghi khóa vào bất kỳ file nào trong repo.
@@ -33,6 +33,15 @@ var GAMES=[
 ```
 
 `url` là link nhúng, `w` và `h` là kích thước gốc của game. `c` là một trong: `shooting`, `racing`, `arcade`, `rpg`, `girls`, `sports`, `puzzle`, `action`, `fun`, `skill`, `strategy`, `sim`, `kids`, `xmas`. `n:true` hiện nhãn Mới và đưa vào Game mới, `hot:true` đưa vào Game phổ biến, `o:true` đưa vào Original Games, `m` là `local` hoặc `online` cho game nhiều người chơi, `hs:true` đưa vào Game tính điểm cao, `k` là hướng dẫn cách chơi, `g` là các thẻ (danh sách trong `const G`). Mục nào chưa có game thì tự ẩn. Ảnh đặt trong `static/images`. Khi danh sách trống, trang hiện các ô mẫu.
+
+## Trang riêng cho Google
+
+Mỗi lần đăng, `tao-trang.ps1` tạo từ `static/index.html` và `static/games.js`:
+
+- `games/<tên>.html`, `categories/<tên>.html`, `tags/<tên>.html`, `lists/<tên>.html`, `tags.html`
+- `sitemap.xml` và `robots.txt`, dùng địa chỉ trong `SITE_URL`
+
+Không cần sửa các file này bằng tay. Ngôn ngữ của trang riêng và ngôn ngữ mặc định là `const DL` trong `static/index.html`. Mỗi game trong `games.js` phải nằm trên một dòng. Khi bỏ một game, trang cũ của nó vẫn còn trong bucket, hãy xóa trong Yandex Cloud.
 
 ## Đăng bài mới
 

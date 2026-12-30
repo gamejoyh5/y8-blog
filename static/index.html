@@ -260,7 +260,9 @@ return (mp.length?`<section class="mp"><h2>${m[0]}</h2>${mp.map(k=>`<a href="#/l
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 // Chưa có game thật thì hiện ô mẫu
 const D=(GAMES.length?GAMES:K.flatMap((c,i)=>Array.from({length:8},(_,j)=>({c,demo:i*8+j+1,n:j===1,o:j%4===0,hot:j%3===0,m:{2:'local',5:'online'}[j],g:demoTag(c,j)})))).map((g,i)=>({...g,i}));
-let lg=store.get('lang')||'en';if(!L[lg])lg='en';
+// Ngôn ngữ mặc định, cũng là ngôn ngữ của các trang riêng cho Google
+const DL='en';
+let lg=store.get('lang')||DL;if(!L[lg])lg=DL;
 tc=store.get('top');if(!TOP[tc])tc=lg==='id'?'id':'th';
 // lang: [recent, liked, recommended, like, empty, videos, developers, publishers, studios, Y8 browser, for Flash games, forum, about, contact]
 const U={
@@ -340,7 +342,17 @@ if(p[1]==='t'&&G[p[2]])return [w(fil(x[3],gn(p[2]))),fil(x[4],gn(p[2]))];
 if(p[1]==='l'&&LS[p[2]]){const n=LS[p[2]][1]();return [w(n),n+' - Y8. '+T(15)]}
 if(p[1]==='tags')return [w(x[6]),x[7]];
 return [x[0],x[1]]}
-function draw(top){const q=nz($('#q').value.trim()),p=location.hash.split('/');let h;
+// Khi đăng lên web, tao-trang.ps1 tạo trang riêng cho từng game, danh mục, thẻ và đặt window.R là trang đang mở.
+// Chạy thử thẳng từ static/ thì không có window.R, link vẫn dùng dấu #.
+const R=window.R,DIR={g:'games',c:'categories',t:'tags',l:'lists'};
+const page=(k,x)=>k==='l'&&LS[x][2]?'index.html#/l/'+x:DIR[k]+'/'+x+'.html';
+const links=h=>R===undefined?h:h.replace(/href="#\/([gctl])\/([^"\/]+)"/g,(_,k,x)=>`href="${page(k,x)}"`).replace(/href="#\/tags"/g,'href="tags.html"').replace(/href="#\/"/g,'href="index.html"');
+const where=()=>(location.hash.startsWith('#/')?location.hash:'#/'+(R||'')).split('/');
+// Link cũ có dấu # thì chuyển sang trang riêng
+function moved(){if(R===undefined)return false;const [,k,x]=location.hash.split('/');let to='';
+if(k==='g'&&byId(x))to=page('g',slug(byId(x)));else if(k==='c'&&C[x]&&of(x).length)to=page('c',x);else if(k==='t'&&usedTags().includes(x))to=page('t',x);else if(k==='l'&&LS[x]&&!LS[x][2]&&pick(x).length)to=page('l',x);else if(k==='tags')to='tags.html';
+if(to)location.replace(new URL(to,document.baseURI));return !!to}
+function draw(top){const q=nz($('#q').value.trim()),p=where();let h;
 if(q)h=list(esc($('#q').value),D.filter(g=>hay(g).includes(q)));
 else if(p[1]==='c'&&C[p[2]]){h=catPage(p[2])}
 else if(p[1]==='l'&&LS[p[2]])h=list(LS[p[2]][1](),pick(p[2]),U[lg][4]);
@@ -348,10 +360,10 @@ else if(p[1]==='t'&&G[p[2]])h=list(fil(X[lg][3],gn(p[2])),D.filter(g=>(g.g||[]).
 else if(p[1]==='tags')h=`<a class="back" href="#/">← ${T(11)}</a><h1>${X[lg][6]}</h1><div class="tags">${usedTags().map(tagLink).join('')}</div>`;
 else if(p[1]==='g'&&byId(p[2]))h=game(byId(p[2]));else h=home();
 const vh=lg==='vi'&&!q&&!p[1];$('#about').hidden=!vh;$('#ab').textContent=N[lg][$('#about').classList.contains('open')?3:2];const se=seo(p,q);$('#md').content=$('#ogd').content=se[1];$('#ogt').content=se[0];$('#ogi').content=se[2]||LOGO;
-$('#app').className=!q&&p[1]==='g'&&byId(p[2])?'gp':'';$('#app').innerHTML=h;document.title=se[0];document.documentElement.lang={tw:'zh-Hant',cn:'zh-Hans',pt:'pt-BR'}[lg]||lg;
+$('#app').className=!q&&p[1]==='g'&&byId(p[2])?'gp':'';$('#app').innerHTML=links(h);document.title=se[0];document.documentElement.lang={tw:'zh-Hant',cn:'zh-Hans',pt:'pt-BR'}[lg]||lg;
 $('#q').placeholder=T(3);$('#ql').textContent=T(3);$('#foot').textContent='© 2026 '+SITE+'. '+T(15);
 $('#sb').setAttribute('aria-label',T(3));$('#menu').setAttribute('aria-label',T(4));$('#theme').setAttribute('aria-label',T(16));
-$('#dlg').innerHTML=menu();
+$('#dlg').innerHTML=links(menu());
 if(top)scrollTo(0,0)}
 $('#menu').innerHTML=ic('menu');$('#sb').innerHTML=ic('search');$('#theme').innerHTML=ic('sun');
 $('#lang').innerHTML=Object.entries(L).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');$('#lang').value=lg;
@@ -367,7 +379,7 @@ $('#dlg').onclick=e=>{if(e.target===$('#dlg')||e.target.closest('a,#cl'))$('#dlg
 $('#q').oninput=()=>draw();$('.search').onsubmit=e=>{e.preventDefault();$('#q').blur()};
 document.addEventListener('click',e=>{const n=e.target.closest('.next');if(n){const r=n.previousElementSibling;r.scrollLeft+r.clientWidth>=r.scrollWidth-5?r.scrollTo({left:0,behavior:'smooth'}):r.scrollBy({left:r.clientWidth*.8,behavior:'smooth'})}
 if(e.target.closest('a[href^="#/"]')&&$('#q').value){$('#q').value='';draw(true)}});
-addEventListener('hashchange',()=>draw(true));draw();
+addEventListener('hashchange',()=>moved()||draw(true));moved()||draw();
 </script>
 </body>
 </html>

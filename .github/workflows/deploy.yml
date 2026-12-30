@@ -28,6 +28,22 @@ jobs:
           pip install markdown==3.7
           python build.py
 
+      - name: Tạo trang riêng cho game và danh mục
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          BUCKET: ${{ vars.YC_BUCKET }}
+        run: |
+          # Chưa khai báo SITE_URL thì dùng địa chỉ mặc định của bucket.
+          if [ -z "$SITE_URL" ] && [ -n "$BUCKET" ]; then
+            case "$BUCKET" in
+              *.*) SITE_URL="https://website.yandexcloud.net/$BUCKET" ;;
+              *) SITE_URL="https://$BUCKET.website.yandexcloud.net" ;;
+            esac
+          fi
+          echo "SITE_URL=${SITE_URL%/}" >> "$GITHUB_ENV"
+          export SITE_URL
+          pwsh -NoProfile -File ./tao-trang.ps1
+
       - name: Tải lên Object Storage
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.YC_ACCESS_KEY_ID }}
@@ -44,4 +60,4 @@ jobs:
           fi
           # Chỉ thêm và ghi đè, không xóa file có sẵn trong bucket.
           aws s3 cp dist/ "s3://$BUCKET/" --recursive --endpoint-url https://storage.yandexcloud.net
-          echo "Trang web: https://website.yandexcloud.net/$BUCKET/index.html" >> "$GITHUB_STEP_SUMMARY"
+          echo "Trang web: $SITE_URL/" >> "$GITHUB_STEP_SUMMARY"
