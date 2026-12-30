@@ -38,8 +38,9 @@ var GAMES=[
 
 Mỗi lần đăng, `tao-trang.ps1` tạo từ `static/index.html` và `static/games.js`:
 
-- `games/<tên>.html`, `categories/<tên>.html`, `tags/<tên>.html`, `lists/<tên>.html`, `tags.html`
-- Các trang trên cho từng ngôn ngữ: ngôn ngữ mặc định ở địa chỉ gốc, ngôn ngữ khác trong thư mục riêng, ví dụ `vi/games/slope.html`
+- `games/<tên>/`, `categories/<tên>/`, `tags/<tên>/`, `lists/<tên>/`, `tags/`: mỗi địa chỉ là một thư mục có `index.html` bên trong, nên link không có đuôi `.html`
+- `games/<tên>.html`...: địa chỉ cũ, chỉ chuyển người xem sang địa chỉ mới
+- Các trang trên cho từng ngôn ngữ: ngôn ngữ mặc định ở địa chỉ gốc, ngôn ngữ khác trong thư mục riêng, ví dụ `vi/games/slope/`
 - `app.css` và `app.js`, phần giao diện dùng chung tách từ `index.html`
 - `sitemap.xml` và `robots.txt`, dùng địa chỉ trong `SITE_URL`
 
@@ -61,4 +62,4 @@ Bấm **Commit changes** để đăng. Theo dõi ở tab **Actions**.
 
 ## Xóa bài
 
-Xóa file trong `posts` sẽ gỡ bài khỏi trang Blog (`bai-viet.html`), nhưng file HTML cũ vẫn còn trong bucket. Hãy xóa file đó trong Yandex Cloud.
+Xóa file trong `posts` sẽ gỡ bài khỏi trang Blog (`/bai-viet/`), nhưng thư mục `<tên bài>` và file `<tên bài>.html` vẫn còn trong bucket. Hãy xóa cả hai trong Yandex Cloud.

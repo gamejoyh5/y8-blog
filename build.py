@@ -14,19 +14,27 @@ SITE_DESCRIPTION = "Bài viết mới nhất"
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 FILENAME = re.compile(r"(\d{4}-\d{2}-\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)\.md")
-RESERVED = {"index", "404", "bai-viet"}
+RESERVED = {"index", "404", "bai-viet", "games", "categories", "tags", "lists"}
+
+# Địa chỉ cũ dạng ten-bai.html chỉ còn là trang chuyển sang ten-bai/
+MOVED = """<!doctype html>
+<meta charset="utf-8">
+<title>{title}</title>
+<meta http-equiv="refresh" content="0;url={name}/">
+<a href="{name}/">{title}</a>
+"""
 
 PAGE = """<!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8">{base}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{description}">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><a href="index.html"><img src="logo.svg" alt="{site}" width="80" height="44"></a></header>
+<header><a href="./"><img src="logo.svg" alt="{site}" width="80" height="44"></a></header>
 <main>
 {body}
 </main>
@@ -65,8 +73,18 @@ def read_post(path):
 
 
 def write_page(name, title, description, body):
-    (DIST / name).write_text(
+    """Tên có đuôi .html là một file; không có đuôi thì thành thư mục để địa chỉ là /ten-bai/."""
+    path = DIST / name
+    base = ""
+    if path.suffix != ".html":
+        moved = MOVED.format(name=name, title=html.escape(title))
+        (DIST / f"{name}.html").write_text(moved, encoding="utf-8")
+        path.mkdir(parents=True)
+        path = path / "index.html"
+        base = '\n<base href="../">'
+    path.write_text(
         PAGE.format(
+            base=base,
             title=html.escape(title),
             description=html.escape(description),
             site=html.escape(SITE_NAME),
@@ -95,16 +113,16 @@ def main():
         title = html.escape(post["title"])
         date = f"{post['date']:%d/%m/%Y}"
         write_page(
-            f"{post['slug']}.html",
+            post["slug"],
             f"{post['title']} - {SITE_NAME}",
             post["title"],
             f"<article>\n<h1>{title}</h1>\n<time>{date}</time>\n{post['content']}\n</article>",
         )
-        items.append(f'<li><a href="{post["slug"]}.html">{title}</a><time>{date}</time></li>')
+        items.append(f'<li><a href="{post["slug"]}/">{title}</a><time>{date}</time></li>')
 
     listing = "\n".join(items) or "<li>Chưa có bài viết nào.</li>"
     write_page(
-        "bai-viet.html",
+        "bai-viet",
         f"Blog - {SITE_NAME}",
         SITE_DESCRIPTION,
         f'<h1>{html.escape(SITE_DESCRIPTION)}</h1>\n<ul class="posts">\n{listing}\n</ul>',

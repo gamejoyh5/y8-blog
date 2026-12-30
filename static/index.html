@@ -272,7 +272,7 @@ return (mp.length?`<section class="mp"><h2>${m[0]}</h2>${mp.map(k=>`<a href="#/l
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 // Chưa có game thật thì hiện ô mẫu
 const D=(GAMES.length?GAMES:K.flatMap((c,i)=>Array.from({length:8},(_,j)=>({c,demo:i*8+j+1,n:j===1,o:j%4===0,hot:j%3===0,m:{2:'local',5:'online'}[j],g:demoTag(c,j)})))).map((g,i)=>({...g,i}));
-// Ngôn ngữ mặc định, nằm ở địa chỉ gốc. Các ngôn ngữ khác nằm trong thư mục riêng, ví dụ vi/games/slope.html
+// Ngôn ngữ mặc định, nằm ở địa chỉ gốc. Các ngôn ngữ khác nằm trong thư mục riêng, ví dụ vi/games/slope/
 const DL='en';
 let lg=window.LG||store.get('lang')||DL;if(!L[lg])lg=DL;
 tc=store.get('top');if(!TOP[tc])tc=lg==='id'?'id':'th';
@@ -306,7 +306,7 @@ MO.filter(c=>of(c).length).map(c=>li('#/c/'+c,c,C[c],cn(c))).join(''),
 usedTags().length?li('#/tags','grid','#b82f78',N[lg][1]):'',
 li('#/l/recent','clock','#3a9a1f',u[0])+li('#/l/liked','like','#8a4fd0',u[1])+li('#/l/rec','horn','#d63d6e',u[2]),
 li(y+'anim','video','#2b7fd4',u[5]),
-li('bai-viet.html','news','','Blog')+li('https://developer.y8.com/','code','',u[6])+li(y+'newsroom','news','','Newsroom')+li(y+'games_for_your_website','page','',u[7])+li(y+'studios','sim','',u[8])+li(y+'download-app','browser','',u[9],u[10]),
+li('bai-viet/','news','','Blog')+li('https://developer.y8.com/','code','',u[6])+li(y+'newsroom','news','','Newsroom')+li(y+'games_for_your_website','page','',u[7])+li(y+'studios','sim','',u[8])+li(y+'download-app','browser','',u[9],u[10]),
 [['Reddit','https://www.reddit.com/r/Y8Games/'],['Discord','https://discord.gg/ba9yXhj'],[u[11],'https://forum.y8.com/'],['Instagram','https://www.instagram.com/y8.games/'],['Facebook','https://www.facebook.com/y8gamesofficial'],['X','https://x.com/y8_com'],['YouTube','https://www.youtube.com/@Y8official']].map(x=>li(x[1],'chat','',x[0])).join(''),
 li(y+'about','info','',u[12])+li(y+'contact/new','mail','',u[13])].filter(Boolean).map(x=>`<nav>${x}</nav>`).join('')}
 const T=n=>L[lg][n],cn=c=>T(20)[K.indexOf(c)],nm=g=>g.demo?'Game '+String(g.demo).padStart(2,'0'):g.t;
@@ -370,18 +370,20 @@ return [x[0],x[1]]}
 // Khi đăng lên web, tao-trang.ps1 tạo trang riêng cho từng game, danh mục, thẻ và đặt window.R là trang đang mở.
 // Chạy thử thẳng từ static/ thì không có window.R, link vẫn dùng dấu #.
 const R=window.R,DIR={g:'games',c:'categories',t:'tags',l:'lists'};
-const LP=lg===DL?'':lg+'/';
-const page=(k,x)=>LP+(k==='l'&&LS[x][2]?'index.html#/l/'+x:DIR[k]+'/'+x+'.html');
-const links=h=>R===undefined?h:h.replace(/href="#\/([gctl])\/([^"\/]+)"/g,(_,k,x)=>`href="${page(k,x)}"`).replace(/href="#\/tags"/g,`href="${LP}tags.html"`).replace(/href="#\/"/g,`href="${LP}index.html"`);
+const LP=lg===DL?'':lg+'/',HOME=LP||'./';
+// Địa chỉ gọn: /tw/index.html thành /tw/
+if(R!==undefined&&/\/index\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.slice(0,-10)+location.search+location.hash);
+const page=(k,x)=>k==='l'&&LS[x][2]?HOME+'#/l/'+x:LP+DIR[k]+'/'+x+'/';
+const links=h=>R===undefined?h:h.replace(/href="#\/([gctl])\/([^"\/]+)"/g,(_,k,x)=>`href="${page(k,x)}"`).replace(/href="#\/tags"/g,`href="${LP}tags/"`).replace(/href="#\/"/g,`href="${HOME}"`);
 // Giới thiệu riêng của game đang mở: [bài giới thiệu, mô tả cho Google], tao-trang.ps1 lấy từ gioi-thieu/
 const intro=g=>window.INTRO&&R==='g/'+slug(g)?window.INTRO:null;
 const where=()=>(location.hash.startsWith('#/')?location.hash:'#/'+(R||'')).split('/');
 // Link cũ có dấu # thì chuyển sang trang riêng
 function moved(){if(R===undefined)return false;
 // Khách đã chọn ngôn ngữ khác thì trang chủ gốc mở đúng ngôn ngữ đó
-const sl=store.get('lang');if(R===''&&lg===DL&&L[sl]&&sl!==DL){location.replace(new URL(sl+'/index.html'+location.hash,document.baseURI));return true}
+const sl=store.get('lang');if(R===''&&lg===DL&&L[sl]&&sl!==DL){location.replace(new URL(sl+'/'+location.hash,document.baseURI));return true}
 const [,k,x]=location.hash.split('/');let to='';
-if(k==='g'&&byId(x))to=page('g',slug(byId(x)));else if(k==='c'&&C[x]&&of(x).length)to=page('c',x);else if(k==='t'&&usedTags().includes(x))to=page('t',x);else if(k==='l'&&LS[x]&&!LS[x][2]&&pick(x).length)to=page('l',x);else if(k==='tags')to=LP+'tags.html';
+if(k==='g'&&byId(x))to=page('g',slug(byId(x)));else if(k==='c'&&C[x]&&of(x).length)to=page('c',x);else if(k==='t'&&usedTags().includes(x))to=page('t',x);else if(k==='l'&&LS[x]&&!LS[x][2]&&pick(x).length)to=page('l',x);else if(k==='tags')to=LP+'tags/';
 if(to)location.replace(new URL(to,document.baseURI));return !!to}
 function draw(top){const q=nz($('#q').value.trim()),p=where();let h;
 if(q)h=list(esc($('#q').value),D.filter(g=>hay(g).includes(q)));
@@ -398,7 +400,7 @@ $('#dlg').innerHTML=links(menu());
 if(top)scrollTo(0,0)}
 $('#menu').innerHTML=ic('menu');$('#sb').innerHTML=ic('search');$('#theme').innerHTML=ic('sun');
 $('#lang').innerHTML=Object.entries(L).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');$('#lang').value=lg;
-$('#lang').onchange=e=>{const v=e.target.value;store.set('lang',v);if(R!==undefined){const [k,x]=R.split('/');location.href=new URL((v===DL?'':v+'/')+(x?DIR[k]+'/'+x:k||'index')+'.html'+location.hash,document.baseURI);return}lg=v;draw()};
+$('#lang').onchange=e=>{const v=e.target.value;store.set('lang',v);if(R!==undefined){const [k,x]=R.split('/');location.href=new URL('./'+(v===DL?'':v+'/')+(x?DIR[k]+'/'+x+'/':k?k+'/':'')+location.hash,document.baseURI);return}lg=v;draw()};
 const th=t=>{document.documentElement.dataset.theme=t;store.set('theme',t)};th(store.get('theme')||'light');
 $('#theme').onclick=()=>th(document.documentElement.dataset.theme==='dark'?'light':'dark');
 $('#ab').onclick=()=>{const o=$('#about').classList.toggle('open');$('#ab').setAttribute('aria-expanded',o);$('#ab').textContent=N[lg][o?3:2]};

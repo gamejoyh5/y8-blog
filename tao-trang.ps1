@@ -91,11 +91,10 @@ $marks = '@@(LANG|BASE|TITLE|CANON|DESC|IMG|MAIN|ROUTE|LG|INTRO)@@'
 $script:urls = New-Object Collections.Generic.List[string]
 
 function Convert-Links($t) {
-  $t = $t -replace 'href="#/c/(\w+)"', "href=`"${pre}categories/`$1.html`"" -replace 'href="#/"', "href=`"${pre}index.html`"" -replace 'href="#/tags"', "href=`"${pre}tags.html`""
+  $t = $t -replace 'href="#/c/(\w+)"', "href=`"${pre}categories/`$1/`"" -replace 'href="#/"', "href=`"$(if ($pre) { $pre } else { './' })`"" -replace 'href="#/tags"', "href=`"${pre}tags/`""
   if ($t.Contains('href="#/')) { throw 'Còn link dạng #/ chưa đổi được trong phần HTML cố định' }
   $t
 }
-# Trang chủ gốc là "/"; trang chủ ngôn ngữ khác ghi rõ index.html để không phụ thuộc cách máy chủ mở thư mục
 function Get-JsText($t) { '"' + $t.Replace('\', '\\').Replace('"', '\"').Replace('<', '\u003c') + '"' }
 # File gioi-thieu/<ngôn ngữ>.txt: mỗi dòng "tên-game|bài giới thiệu"
 function Get-Lines($name) {
@@ -111,10 +110,18 @@ function Get-Lines($name) {
   $o
 }
 $tails = Get-Lines 'duoi-mo-ta'
-function Get-Url($lang, $path) { if ($lang -ne $dl) { "$site/$lang/$path" } elseif ($path -eq 'index.html') { "$site/" } else { "$site/$path" } }
+# $path là địa chỉ gọn, ví dụ "games/slope/" (trang chủ là ""). Nội dung nằm ở games/slope/index.html.
+function Get-Url($lang, $path) { if ($lang -ne $dl) { "$site/$lang/$path" } else { "$site/$path" } }
+# Địa chỉ cũ dạng games/slope.html chỉ còn là trang chuyển sang games/slope/
+function Write-Moved($full, $url, $title) {
+  $to = $full.TrimEnd('/').Split('/')[-1] + '/'
+  $link = if ($url) { "<link rel=`"canonical`" href=`"$url`">`n" } else { '' }
+  $t = "<!doctype html>`n<meta charset=`"utf-8`">`n<title>$(Get-Html $title)</title>`n$link<meta http-equiv=`"refresh`" content=`"0;url=$to`">`n<script>location.replace('$to'+location.search+location.hash)</script>`n<a href=`"$to`">$(Get-Html $title)</a>`n"
+  [IO.File]::WriteAllText((Join-Path $Out ($full.TrimEnd('/') + '.html')), $t, $utf8)
+}
 function Write-Page($path, $route, $title, $desc, $img, $main, $index = $true, $intro = $null) {
   $full = $pre + $path
-  $canon = ''
+  $canon = ''; $url = ''
   if ($site) {
     $url = Get-Url $lang $path
     $sb = New-Object Text.StringBuilder "`n<link rel=`"canonical`" href=`"$url`">`n<meta property=`"og:url`" content=`"$url`">"
@@ -131,14 +138,15 @@ function Write-Page($path, $route, $title, $desc, $img, $main, $index = $true, $
     TITLE = Get-Html $title; DESC = Get-Html $desc
     IMG = Get-Html $(if ($img) { $img } else { $logo })
   }
-  $parts = if ($path -eq 'index.html' -and $lang -eq 'vi') { $homeParts } else { $plainParts }
+  $parts = if (-not $path -and $lang -eq 'vi') { $homeParts } else { $plainParts }
   $sb = New-Object Text.StringBuilder
   for ($i = 0; $i -lt $parts.Count; $i++) { [void]$sb.Append($(if ($i % 2) { $v[$parts[$i]] } else { $parts[$i] })) }
-  $file = Join-Path $Out $full
+  $file = Join-Path $Out ($full + 'index.html')
   [void][IO.Directory]::CreateDirectory((Split-Path $file))
   [IO.File]::WriteAllText($file, $sb.ToString(), $utf8)
+  if ($path) { Write-Moved $full $url $title }
 }
-function Get-GameLinks($list) { '<ul>' + (@(foreach ($g in $list) { "<li><a href=`"${pre}games/$($g.slug).html`">$($g.html)</a></li>" }) -join '') + '</ul>' }
+function Get-GameLinks($list) { '<ul>' + (@(foreach ($g in $list) { "<li><a href=`"${pre}games/$($g.slug)/`">$($g.html)</a></li>" }) -join '') + '</ul>' }
 function Write-List($path, $route, $h, $desc, $list, $index = $true) {
   Write-Page $path $route "$h - $($x[2])" $desc '' "<h1>$(Get-Html $h)</h1><p>$(Get-Html $desc)</p>$(Get-GameLinks $list)" $index
 }
@@ -180,11 +188,11 @@ foreach ($lang in $langs) {
   if ($none) { Write-Output "${lang}: $none game chưa có giới thiệu, dùng mô tả mẫu" }
   # Google hiện khoảng 160 chữ cái, hoặc khoảng 80 chữ Trung/Nhật
   $max = if ('ja', 'tw', 'cn' -contains $lang) { 85 } else { 160 }
-  $catLinks = '<ul>' + (@(foreach ($c in $cats) { "<li><a href=`"${pre}categories/$c.html`">$(Get-Html $ct[$c])</a></li>" }) -join '') + '</ul>'
-  Write-Page 'index.html' '' $x[0] $x[1] '' "<h1>$(Get-Html $x[0])</h1><p>$(Get-Html $x[1])</p>$catLinks$(Get-GameLinks $byList.hot)"
+  $catLinks = '<ul>' + (@(foreach ($c in $cats) { "<li><a href=`"${pre}categories/$c/`">$(Get-Html $ct[$c])</a></li>" }) -join '') + '</ul>'
+  Write-Page '' '' $x[0] $x[1] '' "<h1>$(Get-Html $x[0])</h1><p>$(Get-Html $x[1])</p>$catLinks$(Get-GameLinks $byList.hot)"
   foreach ($c in $cats) {
     $desc = $dc[$catKeys.Count].Replace('{t}', $ct[$c]) + ' ' + $dc[[array]::IndexOf($catKeys, $c)]
-    Write-List "categories/$c.html" "c/$c" $ct[$c] $desc $byCat[$c]
+    Write-List "categories/$c/" "c/$c" $ct[$c] $desc $byCat[$c]
   }
   foreach ($g in $games) {
     $desc = Format-Text $x[5] $g.t $(if ($vi) { $vc[$g.c] -replace '^G', 'g' } else { $cn[$g.c] })
@@ -196,16 +204,16 @@ foreach ($lang in $langs) {
     }
     $rel = @(foreach ($o in $byCat[$g.c]) { if ($o.slug -ne $g.slug) { $o } }) | Select-Object -First 14
     $pic = if ($g.img) { "<img src=`"$(Get-Html $g.img)`" alt=`"$($g.html)`" width=`"380`" height=`"285`">" } else { '' }
-    Write-Page "games/$($g.slug).html" "g/$($g.slug)" "$($g.t) - $($x[2])" $desc $g.img "<h1>$($g.html)</h1>$pic<p>$(Get-Html $text)</p><p><a href=`"${pre}categories/$($g.c).html`">$(Get-Html $ct[$g.c])</a></p>$(Get-GameLinks $rel)" $true $own
+    Write-Page "games/$($g.slug)/" "g/$($g.slug)" "$($g.t) - $($x[2])" $desc $g.img "<h1>$($g.html)</h1>$pic<p>$(Get-Html $text)</p><p><a href=`"${pre}categories/$($g.c)/`">$(Get-Html $ct[$g.c])</a></p>$(Get-GameLinks $rel)" $true $own
   }
   foreach ($k in $used) {
     # Thẻ dưới 3 game quá mỏng nên không đưa vào sitemap
-    Write-List "tags/$k.html" "t/$k" (Format-Text $x[3] $tagNames[$k]) (Format-Text $x[4] $tagNames[$k]) $byTag[$k] ($byTag[$k].Count -ge 3)
+    Write-List "tags/$k/" "t/$k" (Format-Text $x[3] $tagNames[$k]) (Format-Text $x[4] $tagNames[$k]) $byTag[$k] ($byTag[$k].Count -ge 3)
   }
-  $tagLinks = '<ul>' + (@(foreach ($k in $used) { "<li><a href=`"${pre}tags/$k.html`">$(Get-Html $tagNames[$k])</a></li>" }) -join '') + '</ul>'
-  Write-Page 'tags.html' 'tags' "$($x[6]) - $($x[2])" $x[7] '' "<h1>$(Get-Html $x[6])</h1><p>$(Get-Html $x[7])</p>$tagLinks"
+  $tagLinks = '<ul>' + (@(foreach ($k in $used) { "<li><a href=`"${pre}tags/$k/`">$(Get-Html $tagNames[$k])</a></li>" }) -join '') + '</ul>'
+  Write-Page 'tags/' 'tags' "$($x[6]) - $($x[2])" $x[7] '' "<h1>$(Get-Html $x[6])</h1><p>$(Get-Html $x[7])</p>$tagLinks"
   $names = [ordered]@{ new = $m[6]; hot = $m[7]; orig = 'Y8 Original Games'; local = $m[1]; online = $m[2]; score = $s[0] }
-  foreach ($k in $names.Keys) { if ($byList[$k].Count) { Write-List "lists/$k.html" "l/$k" $names[$k] "$($names[$k]) - Y8. $($l[15])" $byList[$k] } }
+  foreach ($k in $names.Keys) { if ($byList[$k].Count) { Write-List "lists/$k/" "l/$k" $names[$k] "$($names[$k]) - Y8. $($l[15])" $byList[$k] } }
 }
 
 if ($site) {
